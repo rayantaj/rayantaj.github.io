@@ -1,0 +1,12 @@
+[
+ {"name":"desktop-en-overview","lang":"en","w":1440,"h":900,"ss":2,"view":"overview","mode":"overview","scale":1,"mobile":0},
+ {"name":"desktop-ar-overview","lang":"ar","w":1440,"h":900,"ss":2,"view":"overview","mode":"overview","scale":1,"mobile":0},
+ {"name":"mobile-en-overview","lang":"en","w":780,"h":1688,"ss":2,"view":"overview","mode":"overview","scale":2,"mobile":1},
+ {"name":"mobile-ar-overview","lang":"ar","w":780,"h":1688,"ss":2,"view":"overview","mode":"overview","scale":2,"mobile":1},
+ {"name":"desktop-en-phone","lang":"en","w":1440,"h":900,"ss":2,"view":"phone","offset":[220,0],"screen":"assets/run4milk/1.webp","mode":"phone","scale":1,"mobile":0},
+ {"name":"desktop-en-book","lang":"en","w":1440,"h":900,"ss":2,"view":"book","offset":[220,0],"book":1,"mode":"book","scale":1,"mobile":0},
+ {"name":"desktop-ar-badges","lang":"ar","w":1440,"h":900,"ss":2,"view":"badges","offset":[-220,0],"mode":"badges","scale":1,"mobile":0},
+ {"name":"mobile-ar-envelope","lang":"ar","w":780,"h":1688,"ss":2,"view":"envelope","offset":[0,523],"mode":"envelope","scale":2,"mobile":1},
+ {"name":"mobile-en-book","lang":"en","w":780,"h":1688,"ss":2,"view":"book","offset":[0,523],"book":1,"mode":"book","scale":2,"mobile":1},
+ {"name":"desktop-en-lamp-night","lang":"en","w":1440,"h":900,"ss":2,"view":"overview","lamp":true,"mode":"lamp","scale":1,"mobile":0}
+]
