@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { copy } from "../data/content";
+
+const en = copy.en;
+const ar = copy.ar;
+---
+
+<Base locale="en" title={`${en.notFoundTitle} — Rayan Taj`} description={en.notFoundBody}>
+  <section class="missing wrap">
+    <p class="kicker">404</p>
+    <h1>{en.notFoundTitle}</h1>
+    <p>{en.notFoundBody}</p>
+    <p lang="ar" dir="rtl">{ar.notFoundTitle}. {ar.notFoundBody}</p>
+    <div class="hero-actions">
+      <a class="btn" href="/">{en.notFoundHome}</a>
+      <a class="textlink" href="/ar" lang="ar">{ar.notFoundHome}</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,322 @@
+---
+import Device from "./Device.astro";
+import LinkedInLink from "./LinkedInLink.astro";
+import Base from "../layouts/Base.astro";
+import {
+  apps,
+  appsByRelease,
+  caseStudy,
+  challengeSlots,
+  copy,
+  developerUrl,
+  education,
+  email,
+  jobs,
+  mailto,
+  services,
+  skillGroups,
+  type Locale,
+} from "../data/content";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const story = caseStudy[locale];
+const featured = apps[0];
+const rest = apps.slice(1);
+const shipped = appsByRelease();
+const mail = mailto(locale);
+const when = new Intl.DateTimeFormat(locale === "ar" ? "ar" : "en", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function screenOf(src: string) {
+  return src.replace(/(\d+)\.webp$/, "screen-$1.webp");
+}
+
+const accents = ["#ff7a2f", "#5b93d6", "#f0926a", "#ffc53d", "#ff4d1c"];
+---
+
+<Base locale={locale} title={t.seoTitle} description={t.seoDescription}>
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">
+          <span>{t.role}</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>{t.location}</span>
+        </p>
+        <h1>{t.name}</h1>
+        <p class="lede">{t.vp}</p>
+        <p class="support">{t.support}</p>
+        <div class="hero-actions">
+          <a class="btn" href={mail}>
+            {t.cta}
+            <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <a class="textlink" href="#work">{t.ctaSecondary}</a>
+        </div>
+        <p class="hero-mail">
+          <a href={mail} dir="ltr">{email}</a>
+        </p>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <div class="hero-phone back">
+          <Device
+            src={screenOf(featured.shots[0].src)}
+            alt=""
+            accent={featured.accent}
+            loading="eager"
+          />
+        </div>
+        <div class="hero-phone front">
+          <Device src={screenOf(apps[1].shots[0].src)} alt="" accent={apps[1].accent} loading="eager" />
+        </div>
+      </div>
+    </div>
+    <ul class="wrap proof">
+      {
+        t.proof.map((item, i) => (
+          <li style={`--accent:${accents[i]}`}>
+            <p class="proof-org">{item.org}</p>
+            <p class="proof-note">{item.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="board reveal">
+        <div class="board-copy">
+          <p class="kicker">{t.boardKicker}</p>
+          <h2 id="board-title">{t.boardTitle}</h2>
+          <p>{t.boardLead}</p>
+        </div>
+        <ol class="slots" aria-labelledby="board-title">
+          {
+            Array.from({ length: challengeSlots }, (_, i) => {
+              const app = shipped[i];
+              if (!app) {
+                return (
+                  <li class="slot slot-open" style={`--i:${i}`}>
+                    <span class="plus" aria-hidden="true">+</span>
+                    <span class="visually-hidden">{t.slotOpen}</span>
+                  </li>
+                );
+              }
+              const label = `${app.name}. ${t.slotLive}. ${when.format(new Date(`${app.released}T00:00:00Z`))}`;
+              return (
+                <li class="slot slot-live" style={`--i:${i}; --accent:${app.accent}`}>
+                  <a href={`#app-${app.id}`} aria-label={label}>
+                    <img src={app.icon} alt="" width="192" height="192" />
+                    <span class="slot-name" dir="auto">{app.name}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+
+      <header class="section-head reveal">
+        <p class="kicker">{t.workKicker}</p>
+        <h2>{t.workTitle}</h2>
+        <p>{t.workIntro}</p>
+      </header>
+
+      <article class="case reveal" id={`app-${featured.id}`} style={`--accent:${featured.accent}`}>
+        <div class="case-copy">
+          <p class="sticker">{locale === "ar" ? "منشور" : "Shipped"}</p>
+          <p class="kicker">{story.kicker}</p>
+          <div class="card-title">
+            <img class="icon" src={featured.icon} alt="" width="192" height="192" />
+            <div>
+              <h3 dir="auto">{featured.name}</h3>
+              <p class="sub">{featured.subtitle[locale]}</p>
+            </div>
+          </div>
+          <p class="challenge">{story.challenge}</p>
+          <p>{story.lead}</p>
+          <p class="meta">
+            {featured.genre[locale]} · {featured.year} · {featured.languages[locale]}
+          </p>
+          <h4>{story.built}</h4>
+          <ul class="points">
+            {story.points.map((point) => <li>{point}</li>)}
+          </ul>
+          <ul class="tags">
+            {featured.tags.map((tag) => <li>{tag[locale]}</li>)}
+          </ul>
+          <a class="store" href={featured.url} target="_blank" rel="noopener noreferrer">
+            {featured.name} · {t.store}
+            <svg class="ext" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 12 12 4M7 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="case-shots" tabindex="0" role="region" aria-label={t.shotsLabel}>
+          {
+            featured.shots.slice(0, 3).map((shot) => (
+              <div class="tilt" data-tilt="6">
+                <Device src={screenOf(shot.src)} alt={shot.alt[locale]} accent={featured.accent} />
+              </div>
+            ))
+          }
+        </div>
+      </article>
+
+      <div class="cards">
+        {
+          rest.map((app, index) => (
+            <div class="reveal" style={`--i:${index}`}>
+              <article class="card tilt" data-tilt="7" id={`app-${app.id}`} style={`--accent:${app.accent}`}>
+                <div class="stage">
+                  <Device src={screenOf(app.shots[0].src)} alt={app.shots[0].alt[locale]} accent={app.accent} />
+                </div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img class="icon" src={app.icon} alt="" width="192" height="192" />
+                    <div>
+                      <h3 dir="auto">{app.name}</h3>
+                      <p class="sub">{app.subtitle[locale]}</p>
+                    </div>
+                  </div>
+                  <p>{app.summary[locale]}</p>
+                  <p class="meta">
+                    {app.genre[locale]} · {app.year} · {app.languages[locale]}
+                  </p>
+                  <ul class="tags">
+                    {app.tags.map((tag) => (
+                      <li>{tag[locale]}</li>
+                    ))}
+                  </ul>
+                  <a class="store" href={app.url} target="_blank" rel="noopener noreferrer">
+                    {app.name} · {t.store}
+                    <svg class="ext" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 12 12 4M7 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+      <p class="more">
+        <a href={developerUrl} target="_blank" rel="noopener noreferrer">{t.storeAll}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">{t.expKicker}</p>
+        <h2>{t.expTitle}</h2>
+        <p>{t.expIntro}</p>
+      </header>
+      <div class="jobs">
+        {
+          jobs.map((job, index) => (
+            <article class:list={["job", "reveal", { highlight: Boolean(job.badge) }]} style={`--i:${index}`}>
+              <div class="job-top">
+                <div>
+                  {job.badge && <p class="badge">{job.badge[locale]}</p>}
+                  <h3>{job.org[locale]}</h3>
+                  <p class="meta">
+                    {job.role[locale]} · {job.place[locale]}
+                  </p>
+                </div>
+                {job.dates && <p class="dates">{job.dates[locale]}</p>}
+              </div>
+              <ul class="points">
+                {job.points[locale].map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <aside class="edu reveal">
+        <p class="kicker">{t.eduLabel}</p>
+        <h3>{education.degree[locale]}</h3>
+        <p>{education.school[locale]}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">{t.svcKicker}</p>
+        <h2>{t.svcTitle}</h2>
+        <p>{t.svcIntro}</p>
+      </header>
+      <ol class="services">
+        {
+          services.map((service, index) => (
+            <li class="service reveal" style={`--i:${index}; --accent:${accents[index]}`}>
+              <span class="num">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{service.title[locale]}</h3>
+              <p>{service.body[locale]}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="more">
+        <a class="btn" href={mail}>{t.svcCta}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">{t.skillKicker}</p>
+        <h2>{t.skillTitle}</h2>
+        <p>{t.skillIntro}</p>
+      </header>
+      <div class="groups">
+        {
+          skillGroups.map((group, index) => (
+            <section class="group reveal" style={`--i:${index}; --accent:${accents[index % accents.length]}`}>
+              <h3>{group.title[locale]}</h3>
+              <ul class="tags">
+                {group.items.map((item) => (
+                  <li dir="auto">{item}</li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <p class="kicker">{t.contactKicker}</p>
+        <h2>{t.contactTitle}</h2>
+        <p>{t.contactBody}</p>
+        <div class="hero-actions">
+          <a class="btn btn-sun" href={mail}>{t.cta}</a>
+          <a class="mail" href={mail} dir="ltr">{email}</a>
+          <LinkedInLink label={t.linkedin} />
+        </div>
+        <p class="meta">{t.contactMeta}</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  accent: string;
+  width?: number;
+  height?: number;
+  loading?: "eager" | "lazy";
+}
+
+const { src, alt, accent, width = 540, height = 1169, loading = "lazy" } = Astro.props;
+---
+
+<div class="device" style={`--accent: ${accent}`}>
+  <div class="device-screen">
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
+    />
+  </div>
+  <span class="island" aria-hidden="true"></span>
+</div>
