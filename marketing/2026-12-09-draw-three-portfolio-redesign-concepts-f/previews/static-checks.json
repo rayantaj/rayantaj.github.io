@@ -1,0 +1,153 @@
+[
+ [
+  "content.js strings not found verbatim in live src/data/content.ts",
+  0,
+  []
+ ],
+ [
+  "content.js apps/jobs == tools/content.json (board source)",
+  true
+ ],
+ [
+  "email preserved",
+  "rayantaj2016@gmail.com",
+  true
+ ],
+ [
+  "a-signal",
+  {
+   "localRefs": [
+    "content.js",
+    "${other}",
+    "${mail}",
+    "${a(",
+    "${x.url}",
+    "${a(x.id)}icon.webp",
+    "${mail}",
+    "${mail}",
+    "${P.linkedin}"
+   ],
+   "brokenRefs": [
+    "${other}",
+    "${mail}",
+    "${a(",
+    "${x.url}",
+    "${a(x.id)}icon.webp",
+    "${mail}",
+    "${mail}",
+    "${P.linkedin}"
+   ],
+   "assetPathsInScript": 0,
+   "absPaths": 0,
+   "minFontPx": 12,
+   "proposalLabel": true,
+   "mailto": true,
+   "setsDirRtl": false,
+   "mediaQueries": 1,
+   "overflowGuard": true
+  }
+ ],
+ [
+  "b-ledger",
+  {
+   "localRefs": [
+    "content.js",
+    "${other}",
+    "${mail}",
+    "${P.developer}",
+    "${a(",
+    "${a(",
+    "${a(",
+    "${a(x.id)}icon.webp",
+    "${x.url}",
+    "${mail}",
+    "${mail}",
+    "${P.linkedin}"
+   ],
+   "brokenRefs": [
+    "${other}",
+    "${mail}",
+    "${P.developer}",
+    "${a(",
+    "${a(",
+    "${a(",
+    "${a(x.id)}icon.webp",
+    "${x.url}",
+    "${mail}",
+    "${mail}",
+    "${P.linkedin}"
+   ],
+   "assetPathsInScript": 0,
+   "absPaths": 0,
+   "minFontPx": 12,
+   "proposalLabel": true,
+   "mailto": true,
+   "setsDirRtl": true,
+   "mediaQueries": 1,
+   "overflowGuard": true
+  }
+ ],
+ [
+  "c-shelf",
+  {
+   "localRefs": [
+    "content.js",
+    "${other}",
+    "${mail}",
+    "${x.url}",
+    "${a(x.id)}icon.webp",
+    "${mail}",
+    "${P.developer}",
+    "${x.url}",
+    "${a(x.id)}1.webp",
+    "${a(x.id)}icon.webp",
+    "${a(",
+    "${a(",
+    "${mail}",
+    "${P.linkedin}",
+    "${mail}"
+   ],
+   "brokenRefs": [
+    "${other}",
+    "${mail}",
+    "${x.url}",
+    "${a(x.id)}icon.webp",
+    "${mail}",
+    "${P.developer}",
+    "${x.url}",
+    "${a(x.id)}1.webp",
+    "${a(x.id)}icon.webp",
+    "${a(",
+    "${a(",
+    "${mail}",
+    "${P.linkedin}",
+    "${mail}"
+   ],
+   "assetPathsInScript": 0,
+   "absPaths": 0,
+   "minFontPx": 13,
+   "proposalLabel": true,
+   "mailto": true,
+   "setsDirRtl": false,
+   "mediaQueries": 1,
+   "overflowGuard": true
+  }
+ ],
+ [
+  "asset files (bytes>0)",
+  [
+   "run4milk/1.webp:15288",
+   "run4milk/2.webp:24054",
+   "run4milk/3.webp:28492",
+   "run4milk/icon.webp:1646",
+   "the-nook/1.webp:36220",
+   "the-nook/icon.webp:1356",
+   "just-for-meee/1.webp:47938",
+   "just-for-meee/icon.webp:3692",
+   "pennythewise/1.webp:54364",
+   "pennythewise/icon.webp:12064",
+   "planner/1.webp:31518",
+   "planner/icon.webp:3970"
+  ]
+ ]
+]
