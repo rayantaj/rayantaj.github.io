@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rayan's desk · 3D proposal (round 4)</title>
+<style>
+:root { --ink:#2a2420; --paper:#fffaf0; --cream:#f6ead6; --red:#d23c35; --blue:#2d5fa8; --green:#3f6f5a; --r:18px;
+  --sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", "Geeza Pro", sans-serif;
+  --serif: "Iowan Old Style", ui-serif, Georgia, "Al Nile", serif; --hand: "Bradley Hand", "Farah", "Segoe Print", cursive; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--cream); color: var(--ink); font: 16px/1.45 var(--sans); }
+body.night { background: #1c2136; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+body.plain #stage, body.plain .pins, body.plain .hud-line, body.plain .hint { display: none; }
+button, a.btn { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Heads-up layer */
+.hud { position: fixed; inset-block-start: 0; inset-inline: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 22px; pointer-events: none; z-index: 3; }
+.hud > * { pointer-events: auto; }
+.title { max-width: 430px; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r); padding: 12px 16px 14px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(-1.2deg); }
+[dir=rtl] .title { transform: rotate(1.2deg); box-shadow: -5px 5px 0 var(--ink); }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #8a3a26; margin: 0; }
+h1 { font: 800 clamp(30px, 4.4vw, 50px)/1 var(--sans); margin: 4px 0 6px; letter-spacing: -.02em; }
+.hud-line { margin: 0; font-size: 15px; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.chip { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.chip.hot { background: var(--red); color: #fff; }
+.hint { position: fixed; inset-block-end: 54px; inset-inline: 0; text-align: center; font: 700 20px var(--hand); color: #6d5137; z-index: 2; pointer-events: none; }
+.fine { position: fixed; inset-block-end: 0; inset-inline: 0; text-align: center; font-size: 13px; padding: 8px 12px 12px; color: #5c4a3a; z-index: 2; }
+body.night .fine, body.night .hint { color: #e7dcc8; }
+
+/* Labels pinned to 3D objects: real buttons, so keyboard and touch work */
+.pins { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+.pin { position: absolute; transform: translate(-50%, -120%); pointer-events: auto; min-height: 40px; padding: 7px 12px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 3px 3px 0 var(--ink); }
+.pin::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 12px; height: 12px; background: inherit; border-inline-end: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+.pin[data-id=envelope] { background: var(--red); color: #fff; }
+.pin:hover { transform: translate(-50%, -128%); }
+body.focused .pins, body.focused .dock, body.plain .dock { display: none !important; }
+.dock { display: none; }
+.dock button { min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 800; font-size: 14px; }
+.dock button[data-id=envelope] { background: var(--red); color: #fff; }
+
+/* Focus panel: side sheet on desktop, bottom sheet on phones */
+#panel { position: fixed; z-index: 4; inset-block: 16px; inset-inline-end: 16px; width: min(440px, 44vw); background: var(--paper); border: 2px solid var(--ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--ink); display: none; flex-direction: column; overflow: hidden; }
+[dir=rtl] #panel { box-shadow: -6px 6px 0 var(--ink); }
+body.focused #panel { display: flex; }
+.panel-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 2px dashed #d8c7a6; }
+.panel-top h2 { margin: 0; font-size: 19px; line-height: 1.2; }
+#back { min-height: 44px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: #fff; padding: 6px 14px; font-weight: 800; white-space: nowrap; }
+.panel-body { padding: 16px 18px 22px; overflow: auto; }
+.shot { display: block; width: 100%; max-width: 230px; margin: 0 auto 12px; border-radius: 22px; border: 6px solid #ff6b4a; background: #eee; aspect-ratio: 9/19.5; object-fit: cover; }
+.app-name { font-size: 24px; font-weight: 800; margin: 0; }
+.meta { color: #7b6a58; font-size: 14px; margin: 2px 0 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; padding: 0; list-style: none; }
+.tags li { font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #efe3cb; }
+.row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 12px; }
+.btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 14px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 800; text-decoration: none; }
+.btn.primary { background: var(--red); color: #fff; }
+.icons { display: flex; gap: 8px; justify-content: center; margin: 0 0 14px; }
+.icons button { width: 48px; height: 48px; padding: 0; border-radius: 13px; border: 2px solid transparent; background: none; }
+.icons button[aria-current=true] { border-color: var(--ink); }
+.icons img { width: 100%; height: 100%; border-radius: 11px; display: block; }
+.page { font-family: var(--serif); background: repeating-linear-gradient(transparent 0 27px, #eadcc0 27px 28px); padding: 4px 2px; }
+.page h3 { font: 800 26px/1.1 var(--serif); margin: 4px 0 10px; }
+.page dt { font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: #8a3a26; margin-top: 12px; }
+[dir=rtl] .page dt { text-transform: none; letter-spacing: 0; }
+.page dd { margin: 2px 0 0; font-size: 17px; }
+.page ul { margin: 4px 0 0; padding-inline-start: 20px; }
+.addr { font: 800 clamp(17px, 2.2vw, 21px) var(--sans); color: var(--blue); word-break: break-all; margin: 10px 0; direction: ltr; text-align: start; }
+.badge { border: 2px solid var(--ink); border-radius: 14px; padding: 10px 12px; margin: 0 0 10px; background: #fff; border-inline-start-width: 10px; }
+.badge b { display: block; font-size: 17px; }
+.toast { position: fixed; z-index: 6; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-weight: 800; max-width: min(90vw, 420px); text-align: center; display: none; }
+.toast.on { display: block; }
+
+/* Plain list: the accessible, motion-free alternative (also the no-WebGL fallback) */
+#plain { display: none; position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 220px 22px 90px; }
+body.plain #plain { display: block; }
+body.plain .hud { position: absolute; }
+body.plain .fine { position: static; }
+#plain h2 { font-size: 22px; margin: 28px 0 10px; }
+#plain article { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 12px 0; border-bottom: 2px dashed #d8c7a6; }
+#plain article img { width: 56px; height: 56px; border-radius: 13px; }
+#plain h3 { margin: 0; font-size: 18px; }
+#plain p { margin: 2px 0 4px; }
+
+@media (max-width: 760px) {
+  .hud { flex-direction: column; padding: 12px; gap: 10px; }
+  .title { max-width: none; width: 100%; transform: none; padding: 10px 12px; }
+  [dir=rtl] .title { transform: none; }
+  h1 { font-size: 30px; }
+  .hud-line { font-size: 14px; }
+  .tools { justify-content: flex-start; }
+  .chip { min-height: 40px; padding: 6px 11px; font-size: 14px; }
+  #panel { inset-inline: 8px; inset-block-start: auto; inset-block-end: 8px; width: auto; height: 62vh; }
+  .shot { max-width: 150px; }
+  .pins, .hint { display: none; }
+  .dock { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; position: fixed; inset-inline: 8px; inset-block-end: 40px; z-index: 3; }
+  body.focused .hud { display: none; }
+  #plain { padding-top: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="sr" href="#plain" id="skip"></a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="hud">
+  <div class="title">
+    <p class="kicker" data-t="kicker"></p>
+    <h1 data-t="title"></h1>
+    <p class="hud-line" data-t="line"></p>
+  </div>
+  <nav class="tools" aria-label="Desk">
+    <button class="chip hot" id="write" type="button"></button>
+    <button class="chip" id="plainToggle" type="button" aria-pressed="false"></button>
+    <a class="chip" id="langToggle" href="?lang=ar"></a>
+  </nav>
+</header>
+<div class="pins" id="pins"></div>
+<nav class="dock" id="dock" aria-label="Desk objects"></nav>
+<p class="hint" data-t="hint"></p>
+<aside id="panel" aria-labelledby="panelTitle" role="region">
+  <div class="panel-top"><h2 id="panelTitle"></h2><button id="back" type="button"></button></div>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+<main id="plain" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="fine" data-t="fine"></p>
+<script src="vendor/three-r186.iife.js"></script>
+<script src="textures.js"></script>
+<script src="copy.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

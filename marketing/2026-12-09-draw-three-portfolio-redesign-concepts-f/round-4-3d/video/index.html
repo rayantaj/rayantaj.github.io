@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- T-225 round 4 film (HyperFrames composition). Stills in stills/ are the
+     concept previews from ../previews: the 3D layer is CPU-rendered from
+     scene.js by tools/softrender.cjs, the HTML layer is approximated by
+     tools/overlay.swift. They are NOT browser screenshots. Title cards come from
+     tools/cards.swift. This timeline is the source of truth;
+     ../../portfolio-concepts-round-4-3d.mp4 was rendered from the same offsets
+     with ffmpeg (xfade), because no browser engine can start in the sandbox. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #c9ad8a; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #c9ad8a; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .scene img { width: 1920px; height: 1080px; display: block; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="t225-round4-3d" data-width="1920" data-height="1080" data-fps="30" data-duration="24.5">
+  <div id="s0" class="clip scene" data-start="0"    data-duration="3"   data-track-index="0"><img src="stills/intro.png" alt="Round 4 intro"></div>
+  <div id="s1" class="clip scene" data-start="2.5"  data-duration="4"   data-track-index="1"><img src="stills/desktop-en-overview.png" alt="Desk overview, English desktop"></div>
+  <div id="s2" class="clip scene" data-start="6"    data-duration="3.5" data-track-index="0"><img src="stills/desktop-en-phone.png" alt="Phone focus with real app screenshot"></div>
+  <div id="s3" class="clip scene" data-start="9"    data-duration="3.5" data-track-index="1"><img src="stills/desktop-en-book.png" alt="Book focus with project story"></div>
+  <div id="s4" class="clip scene" data-start="12"   data-duration="4.5" data-track-index="0"><img src="stills/mobile-four.png" alt="Mobile English and Arabic RTL"></div>
+  <div id="s5" class="clip scene" data-start="16"   data-duration="3"   data-track-index="1"><img src="stills/desktop-ar-badges.png" alt="Arabic badges focus"></div>
+  <div id="s6" class="clip scene" data-start="18.5" data-duration="3"   data-track-index="0"><img src="stills/desktop-en-lamp-night.png" alt="Lamp surprise"></div>
+  <div id="s7" class="clip scene" data-start="21"   data-duration="3.5" data-track-index="1"><img src="stills/outro.png" alt="How to try it"></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  // 0.5 s cross-fades, matching the ffmpeg xfade offsets 2.5, 6, 9, 12, 16, 18.5, 21.
+  tl.set("#s0", { opacity: 1 }, 0);
+  [["#s1", 2.5], ["#s2", 6], ["#s3", 9], ["#s4", 12], ["#s5", 16], ["#s6", 18.5], ["#s7", 21]]
+    .forEach(([id, t]) => tl.to(id, { opacity: 1, duration: 0.5, ease: "none" }, t));
+  window.__timelines = { "t225-round4-3d": tl };
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 2 · The App Vending Machine (proposal)</title>
+<script src="copy.js"></script>
+<style>
+:root { --wall:#ffe27a; --tile:#f5cf4f; --red:#e8402f; --red2:#b52a1e; --glass:#14161c; --led:#7dff9b; --cream:#fff7e6; --ink:#15151a; }
+* { box-sizing:border-box; }
+html { overflow-x: clip; }
+body { margin:0; color:var(--ink); font: 16px/1.45 "Avenir Next", system-ui, sans-serif;
+  background: var(--wall); background-image: linear-gradient(var(--tile) 2px, transparent 2px), linear-gradient(90deg, var(--tile) 2px, transparent 2px); background-size: 56px 56px; }
+html[lang=ar] body { font-family: "Geeza Pro", "SF Arabic", system-ui, sans-serif; font-size:17px; }
+a { color: inherit; }
+:focus-visible { outline: 4px solid #2a6cff; outline-offset: 3px; }
+.tag-proposal { background:var(--ink); color:var(--wall); font: 700 13px/1.2 ui-monospace, monospace; text-align:center; padding:8px 12px; letter-spacing:.06em; }
+html[lang=ar] .tag-proposal { font-family: inherit; letter-spacing:0; }
+.top { display:flex; justify-content:flex-end; gap:10px; padding: 12px clamp(12px,3vw,32px); }
+.chip { font: 700 15px/1 inherit; font-family:inherit; border:3px solid var(--ink); background:var(--cream); color:var(--ink); padding: 10px 14px; border-radius: 10px; cursor:pointer; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+.machine { width: min(1000px, calc(100% - 24px)); margin: 8px auto 0; background: linear-gradient(90deg, var(--red2), var(--red) 6%, var(--red) 94%, var(--red2)); border: 4px solid var(--ink); border-radius: 28px 28px 12px 12px; padding: 18px; box-shadow: 0 24px 0 -8px #0003, 18px 18px 0 var(--ink); position:relative; }
+.marquee { background: var(--cream); border:4px solid var(--ink); border-radius: 16px; padding: 14px 20px; text-align:center; margin-bottom: 18px; }
+.marquee .b { font: 900 14px/1 ui-monospace, monospace; letter-spacing:.3em; color: var(--red); }
+html[lang=ar] .marquee .b { letter-spacing:0; font-family:inherit; font-size:16px; }
+h1 { margin: 8px 0 4px; font: 900 clamp(32px, 5.2vw, 68px)/1 "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif; text-transform: uppercase; letter-spacing:-.01em; }
+html[lang=ar] h1 { font-family: "Geeza Pro", system-ui; text-transform:none; line-height:1.3; font-weight:800; }
+.marquee p { margin:0 auto; max-width: 60ch; }
+.body { display:grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 18px; }
+.window { background: var(--glass); border:4px solid var(--ink); border-radius: 14px; padding: 16px; position:relative; overflow:hidden; display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px 10px; align-content:start; }
+.window::after { content:""; position:absolute; inset:0; background: linear-gradient(115deg, #fff2 0 18%, transparent 18% 40%, #ffffff10 40% 46%, transparent 46%); pointer-events:none; }
+.slot { text-align:center; color:#fff; }
+.slot .coil { height: 110px; display:grid; place-items:end center; padding-bottom: 6px; background: repeating-linear-gradient(90deg, transparent 0 10px, #9aa3b544 10px 13px); border-bottom: 4px solid #666c7a; }
+.slot img { width: 78px; height:78px; border-radius: 18px; transition: transform .5s cubic-bezier(.5,-0.3,.7,1.4), opacity .3s; }
+.slot.gone img { transform: translateY(160px) rotate(25deg); opacity:0; }
+.slot .code { display:inline-block; margin-top:6px; background:var(--cream); color:var(--ink); font: 800 13px/1 ui-monospace, monospace; padding: 4px 8px; border-radius: 4px; }
+.slot.empty .coil { opacity:.5; }
+.panel { display:flex; flex-direction:column; gap: 14px; }
+.led { background:#05140a; border:4px solid var(--ink); border-radius: 10px; padding: 14px; font: 700 22px/1.2 ui-monospace, "SF Mono", monospace; color:var(--led); text-shadow: 0 0 8px #7dff9b99; letter-spacing:.08em; min-height: 62px; }
+html[lang=ar] .led { font-family: "Geeza Pro", system-ui; letter-spacing:0; }
+.keys { list-style:none; margin:0; padding:0; display:grid; gap: 8px; }
+.key { width:100%; display:grid; grid-template-columns: 52px minmax(0,1fr); align-items:center; gap: 10px; text-align:start; background: var(--cream); color:var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 8px 12px 8px 8px; font: 600 15px/1.3 inherit; font-family:inherit; cursor:pointer; box-shadow: 0 4px 0 var(--ink); min-height:56px; }
+html[dir=rtl] .key { padding: 8px 8px 8px 12px; }
+.key .c { background: var(--ink); color: var(--wall); border-radius: 8px; font: 800 16px/1 ui-monospace, monospace; padding: 10px 0; text-align:center; }
+.key:active, .key[aria-pressed=true] { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); background:#fff; }
+.coin { background: #2a2c33; color:#fff; border:4px solid var(--ink); border-radius:12px; padding: 14px; display:grid; grid-template-columns: 24px 1fr; gap: 4px 12px; }
+.coin .slit { grid-row: span 3; width: 14px; height: 70px; border-radius: 8px; background:#000; box-shadow: inset 0 0 0 3px #888; margin: 4px auto 0; }
+.coin b { font-size: 18px; }
+.coin p { margin:0; opacity:.85; }
+.coin a { justify-self:start; margin-top: 6px; background: var(--wall); color: var(--ink); border:3px solid var(--ink); border-radius:10px; padding: 10px 14px; font-weight:800; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+.tray { margin-top: 18px; background:#0b0c10; border:4px solid var(--ink); border-radius: 14px; padding: 16px; color:#fff; min-height: 120px; position:relative; }
+.tray .flap { position:absolute; top:-2px; inset-inline-start: 20px; background:var(--cream); color:var(--ink); font: 800 12px/1 ui-monospace, monospace; padding: 4px 10px; border-radius: 0 0 6px 6px; letter-spacing:.2em; }
+html[lang=ar] .tray .flap { letter-spacing:0; font-family:inherit; }
+.prize { display:grid; grid-template-columns: 120px minmax(0,1fr); gap: 18px; align-items:center; padding-top: 10px; }
+.prize img { width:120px; aspect-ratio: 720/1558; object-fit:cover; border-radius: 16px; border: 3px solid #fff; }
+@media (prefers-reduced-motion: no-preference) { .prize { animation: drop .45s cubic-bezier(.3,1.5,.6,1); } @keyframes drop { from { transform: translateY(-40px) rotate(-3deg); opacity:0; } } }
+@media (prefers-reduced-motion: reduce) { .slot img { transition:none; } }
+.prize h2 { margin: 0 0 6px; font-size: 26px; }
+.prize .k { font: 700 13px/1 ui-monospace, monospace; color: var(--led); }
+html[lang=ar] .prize .k { font-family:inherit; }
+.prize p { margin: 0 0 10px; }
+.prize .tags { font: 600 13px/1.4 ui-monospace, monospace; opacity:.75; direction:ltr; unicode-bidi:isolate; }
+.prize .go { display:inline-flex; gap: 8px; flex-wrap:wrap; }
+.prize a, .prize button { background: var(--led); color:var(--ink); border:0; border-radius: 10px; padding: 10px 14px; font: 800 15px/1 inherit; font-family:inherit; text-decoration:none; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; }
+.prize button { background:transparent; color:#fff; border:2px solid #fff; }
+.sticker { position:absolute; top: 250px; inset-inline-end: -196px; width: 200px; background: #fff; border: 3px solid var(--ink); padding: 14px; transform: rotate(4deg); box-shadow: 6px 6px 0 #0004; font-size: 14px; z-index: 2; }
+html[dir=rtl] .sticker { transform: rotate(-4deg); }
+.sticker b { display:block; font: 800 12px/1.2 ui-monospace, monospace; text-transform: uppercase; letter-spacing:.1em; margin-bottom: 6px; color: var(--red2); }
+html[lang=ar] .sticker b { font-family: inherit; letter-spacing:0; font-size:14px; }
+.sticker ul { margin: 8px 0 0; padding-inline-start: 18px; }
+.sticker li { margin-bottom: 4px; }
+.feet { width: min(940px, calc(100% - 60px)); margin: 0 auto; display:flex; justify-content:space-between; }
+.feet span { width: 90px; height: 22px; background: var(--ink); border-radius: 0 0 8px 8px; }
+.skip { width: min(1000px, calc(100% - 24px)); margin: 40px auto 0; background: var(--cream); border: 3px solid var(--ink); border-radius: 16px; padding: 18px; }
+.skip h2 { margin: 0 0 10px; font-size: 20px; }
+.skip ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.skip a { display:flex; gap: 10px; align-items:center; text-decoration:none; font-weight:700; min-height:44px; }
+.skip img { width: 36px; height: 36px; border-radius: 9px; }
+.fine { text-align:center; font-size: 14px; padding: 18px 16px 40px; font-weight:600; }
+.fine .mail { direction:ltr; unicode-bidi:isolate; font-family: ui-monospace, monospace; }
+@media (max-width: 1430px) { .sticker { position: static; transform:none; width:auto; margin-top: 18px; box-shadow:none; } html[dir=rtl] .sticker { transform:none; } }
+@media (max-width: 760px) {
+  .machine { padding: 12px; border-radius: 22px 22px 10px 10px; box-shadow: 10px 10px 0 var(--ink); }
+  .body { grid-template-columns: minmax(0,1fr); }
+  .body > div:first-child { display: contents; }
+  .window { order: 1; } .panel { order: 2; } .tray { order: 3; margin-top: 0; }
+  .window { grid-template-columns: repeat(6, minmax(0,1fr)); padding: 10px; gap:6px; }
+  .slot .coil { height: 64px; }
+  .slot img { width: 40px; height: 40px; border-radius: 10px; }
+  .slot .code { font-size: 12px; padding: 3px 5px; }
+  .prize { grid-template-columns: 84px minmax(0,1fr); gap: 12px; }
+  .prize img { width: 84px; }
+  .prize h2 { font-size: 21px; }
+  .led { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="tag-proposal" id="proposal"></div>
+<div class="top"><button class="chip" id="lang" type="button"></button><a class="chip" href="#coin" id="toCoin">✉</a></div>
+<div class="machine">
+  <div class="marquee"><div class="b" id="brand"></div><h1 id="title"></h1><p id="sub"></p></div>
+  <div class="body">
+    <div>
+      <div class="window" id="window" aria-hidden="true"></div>
+      <div class="tray" id="tray" aria-live="polite"><span class="flap" id="flap"></span><div id="prize"></div></div>
+    </div>
+    <div class="panel">
+      <div class="led" id="led" role="status"></div>
+      <ul class="keys" id="keys"></ul>
+      <div class="coin" id="coin"></div>
+    </div>
+  </div>
+  <aside class="sticker" id="sticker"></aside>
+</div>
+<div class="feet" aria-hidden="true"><span></span><span></span></div>
+<section class="skip" id="skip"></section>
+<p class="fine" id="fine"></p>
+<script>
+const C = window.COPY;
+const lang = new URLSearchParams(location.search).get("lang") === "ar" ? "ar" : "en";
+const T = C.vend[lang]; const L = (o) => (o && o[lang]) || "";
+document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+const $ = (id) => document.getElementById(id);
+const mail = "mailto:" + C.email + "?subject=" + encodeURIComponent(lang === "ar" ? "مشروع iOS" : "iOS project");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("proposal").textContent = L(C.proposal);
+$("lang").textContent = lang === "ar" ? "English" : "عربي";
+$("lang").onclick = () => { location.search = lang === "ar" ? "" : "?lang=ar"; };
+$("toCoin").textContent = "✉ " + T.coinTitle;
+$("brand").textContent = T.brand; $("title").textContent = T.title; $("sub").textContent = T.sub;
+$("flap").textContent = T.tray; $("led").textContent = T.idle;
+const order = ["run4milk", "pennythewise", "the-nook", "just-for-meee", "planner"];
+const app = (id) => C.apps.find((a) => a.id === id);
+order.forEach((id) => {
+  const [code, problem] = T.slots[id];
+  $("window").insertAdjacentHTML("beforeend", `<div class="slot" data-id="${id}"><div class="coil"><img src="assets/${id}/icon.webp" alt=""></div><span class="code">${code}</span></div>`);
+  const li = document.createElement("li");
+  li.innerHTML = `<button class="key" type="button" aria-pressed="false" data-id="${id}"><span class="c">${code}</span><span>${problem}</span></button>`;
+  li.firstChild.onclick = () => vend(id);
+  $("keys").appendChild(li);
+});
+$("window").insertAdjacentHTML("beforeend", `<div class="slot empty"><div class="coil"></div><span class="code">C2</span></div>`);
+function vend(id) {
+  const a = app(id);
+  document.querySelectorAll(".key").forEach((k) => k.setAttribute("aria-pressed", String(k.dataset.id === id)));
+  document.querySelectorAll(".slot").forEach((s) => s.classList.toggle("gone", s.dataset.id === id));
+  $("led").textContent = T.busy;
+  const done = () => {
+    $("led").textContent = T.slots[id][0] + (lang === "ar" ? " ← " : " → ") + a.name;
+    $("prize").innerHTML = `<div class="prize"><img src="assets/${id}/1.webp" alt="${a.name} screenshot"><div><span class="k">${T.got}</span><h2 dir="auto">${a.name}</h2><p>${L(a.summary)}</p><p class="tags">${a.tags.join(" · ")} · ${a.year}</p>
+      <span class="go"><a href="${a.url}">${T.open} ↗</a><button type="button" id="again">${T.again}</button></span></div></div>`;
+    $("again").onclick = () => { document.querySelector(`.key[data-id="${id}"]`).focus(); };
+  };
+  reduce ? done() : setTimeout(done, 550);
+}
+$("coin").innerHTML = `<span class="slit" aria-hidden="true"></span><b>${T.coinTitle}</b><p>${T.coinBody}</p><a href="${mail}">${T.coinCta} →</a>`;
+$("sticker").innerHTML = `<b>${T.stickerTitle}</b>${T.sticker}<ul>${C.jobs.map((j) => `<li><strong>${L(j.org)}</strong>${j.when ? " · " + L(j.when) : ""}<br>${L(j.what)}</li>`).join("")}</ul>`;
+$("skip").innerHTML = `<h2>${T.skip}</h2><ul>${order.map((id) => { const a = app(id); return `<li><a href="${a.url}"><img src="assets/${id}/icon.webp" alt=""><span dir="auto">${a.name}</span></a></li>`; }).join("")}</ul>`;
+$("fine").innerHTML = `${T.fine} · <a class="mail" href="${mail}">${C.email}</a> · <a href="${C.linkedin}">LinkedIn</a>`;
+vend("run4milk"); document.querySelectorAll(".slot").forEach((s) => s.classList.remove("gone"));
+</script>
+</body>
+</html>

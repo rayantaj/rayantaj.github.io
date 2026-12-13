@@ -1,0 +1,74 @@
+{
+ "factsNotInLiveSource": [],
+ "oldWordingFound": [],
+ "absolutePaths": 0,
+ "pages": [
+  {
+   "page": "pocket-universe.html",
+   "localRefs": [
+    "copy.js"
+   ],
+   "broken": [],
+   "assetTemplates": 3,
+   "proposalLabel": true,
+   "reducedMotion": true,
+   "focusVisible": true,
+   "minFontPx": 13,
+   "rtl": true,
+   "mobileQuery": true,
+   "overflowGuard": true
+  },
+  {
+   "page": "vending-machine.html",
+   "localRefs": [
+    "copy.js"
+   ],
+   "broken": [],
+   "assetTemplates": 3,
+   "proposalLabel": true,
+   "reducedMotion": true,
+   "focusVisible": true,
+   "minFontPx": 12,
+   "rtl": true,
+   "mobileQuery": true,
+   "overflowGuard": true
+  },
+  {
+   "page": "museum.html",
+   "localRefs": [
+    "copy.js"
+   ],
+   "broken": [],
+   "assetTemplates": 0,
+   "proposalLabel": true,
+   "reducedMotion": true,
+   "focusVisible": true,
+   "minFontPx": 12,
+   "rtl": true,
+   "mobileQuery": true,
+   "overflowGuard": true
+  }
+ ],
+ "assetFilesForEveryApp": [
+  [
+   "run4milk",
+   true
+  ],
+  [
+   "the-nook",
+   true
+  ],
+  [
+   "just-for-meee",
+   true
+  ],
+  [
+   "pennythewise",
+   true
+  ],
+  [
+   "planner",
+   true
+  ]
+ ]
+}

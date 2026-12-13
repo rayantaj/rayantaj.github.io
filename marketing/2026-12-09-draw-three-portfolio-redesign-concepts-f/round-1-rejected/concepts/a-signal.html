@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept A · Signal — proposal</title>
+<style>
+  :root {
+    --bg: #0c0c0e; --panel: #141418; --line: #2a2a31; --ink: #f1eee8; --muted: #a8a4ad; --orange: #ff7a2f;
+    --sans: -apple-system, "SF Pro Text", "Helvetica Neue", "Geeza Pro", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); overflow-x: clip; }
+  html[lang="ar"] body { font-family: "Geeza Pro", -apple-system, sans-serif; line-height: 1.8; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+  .tag-proposal { background: var(--orange); color: #140a03; font: 600 12px/1 var(--mono); text-align: center; padding: 8px; letter-spacing: .04em; }
+  html[lang="ar"] .tag-proposal { font-family: inherit; letter-spacing: 0; font-size: 13px; }
+  header { display: flex; align-items: center; gap: 24px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+  .mark { font: 600 15px/1 var(--mono); }
+  html[lang="ar"] .mark { font-family: inherit; font-size: 17px; }
+  .mark i { color: var(--orange); font-style: normal; }
+  nav { display: flex; gap: 22px; margin-inline-start: auto; font-size: 15px; color: var(--muted); }
+  nav a { text-decoration: none; }
+  .lang { font: 13px/1 var(--mono); border: 1px solid var(--line); padding: 7px 10px; border-radius: 6px; text-decoration: none; }
+  .k { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin: 0 0 14px; }
+  html[lang="ar"] .k { font: 600 14px/1.4 "Geeza Pro", sans-serif; letter-spacing: 0; }
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; padding-block: 84px 72px; align-items: end; }
+  h1 { font-size: clamp(38px, 5.4vw, 66px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 650; }
+  html[lang="ar"] h1 { letter-spacing: 0; line-height: 1.35; font-size: clamp(32px, 4.6vw, 56px); }
+  h1 span { color: var(--muted); }
+  .support { color: var(--muted); max-width: 54ch; margin: 0 0 30px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 8px; background: var(--orange); color: #140a03; font-weight: 600; text-decoration: none; }
+  .btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+  .log { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-family: var(--mono); font-size: 13px; overflow: hidden; }
+  html[lang="ar"] .log { font-family: inherit; font-size: 15px; }
+  .log-h { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .log-row { display: grid; grid-template-columns: 10px 1fr; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .log-row:last-child { border-bottom: 0; }
+  .log-row b { display: block; color: var(--ink); font-weight: 600; }
+  .log-row span { color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin-top: 7px; }
+  section.block { padding-block: 72px; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 36px; font-weight: 650; }
+  html[lang="ar"] h2 { letter-spacing: 0; line-height: 1.4; }
+  .story { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+  .phone { border-radius: 30px; border: 1px solid var(--line); overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(255,122,47,.12); }
+  .story h3 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.02em; }
+  .story .sub { color: var(--muted); margin: 0 0 20px; }
+  .steps { list-style: none; padding: 0; margin: 24px 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 42px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: "0" counter(s); font: 13px/1.9 var(--mono); color: var(--orange); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips li { font: 12px/1 var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; color: var(--muted); }
+  .more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+  .app { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--panel); }
+  .app img { width: 48px; height: 48px; border-radius: 12px; margin-bottom: 14px; }
+  .app b { display: block; }
+  .app span { color: var(--muted); font-size: 14px; }
+  .jobs { display: grid; gap: 0; }
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .job b { display: block; }
+  .job span { color: var(--muted); font: 13px/1.6 var(--mono); }
+  html[lang="ar"] .job span { font-family: inherit; font-size: 14px; }
+  .job p { margin: 0; color: var(--muted); }
+  .contact { text-align: center; padding-block: 96px; border-top: 1px solid var(--line); }
+  .contact p { color: var(--muted); max-width: 52ch; margin: 0 auto 28px; }
+  .mail { display: inline-block; font-size: clamp(20px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-decoration-color: var(--orange); text-underline-offset: 8px; overflow-wrap: anywhere; direction: ltr; }
+  .contact .actions { justify-content: center; margin-top: 28px; }
+  footer { color: var(--muted); font: 13px/1.6 var(--mono); padding-block: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  html[lang="ar"] footer { font-family: inherit; }
+  @media (max-width: 820px) {
+    nav { display: none; }
+    .lang { margin-inline-start: auto; }
+    .hero, .story { grid-template-columns: 1fr; gap: 36px; padding-block: 48px; }
+    .story { padding-block: 0; }
+    .phone { width: 220px; }
+    .more { grid-template-columns: 1fr 1fr; }
+    .job { grid-template-columns: 1fr; gap: 6px; }
+    section.block { padding-block: 52px; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="content.js"></script>
+<script>
+  const { lang, P, t, mail, other, a } = ctx();
+  const [r4m, ...rest] = P.apps;
+  document.getElementById("app").innerHTML = `
+  <div class="tag-proposal">${t.proposal} · A · SIGNAL</div>
+  <div class="wrap">
+    <header>
+      <div class="mark">${t.name}<i>_</i></div>
+      <nav>${t.nav.map((n) => `<a href="#">${n}</a>`).join("")}</nav>
+      <a class="lang" href="${other}">${t.lang}</a>
+    </header>
+    <section class="hero">
+      <div>
+        <p class="k">${t.role} · ${t.location}</p>
+        <h1>${t.vp.split(" — ")[0]} <span>— ${t.vp.split(" — ")[1]}</span></h1>
+        <p class="support">${t.support}</p>
+        <div class="actions"><a class="btn" href="${mail}">${t.cta}</a><a class="btn ghost" href="#work">${t.ctaSecondary}</a></div>
+      </div>
+      <div class="log" aria-label="Proof">
+        <div class="log-h"><span>${t.expTitle}</span><span>3</span></div>
+        ${t.proof.map(([o, n]) => `<div class="log-row"><i class="dot"></i><div><b>${o}</b><span>${n}</span></div></div>`).join("")}
+      </div>
+    </section>
+    <section class="block" id="work">
+      <p class="k">01 — ${t.workTitle}</p>
+      <div class="story">
+        <div class="phone"><img src="${a("run4milk")}1.webp" width="720" height="1558" alt="${r4m.name}"></div>
+        <div>
+          <h3>${r4m.name}</h3>
+          <p class="sub">${r4m.subtitle[lang]} · ${r4m.genre[lang]} · ${r4m.year}</p>
+          <p>${t.challenge}</p>
+          <p class="k" style="margin-top:28px">${t.story}</p>
+          <ol class="steps">${P.run4milk[lang].map((p) => `<li><span>${p}</span></li>`).join("")}</ol>
+          <ul class="chips">${r4m.tags.map((x) => `<li>${x}</li>`).join("")}</ul>
+        </div>
+      </div>
+      <div class="more">${rest.map((x) => `<a class="app" href="${x.url}"><img src="${a(x.id)}icon.webp" alt=""><b>${x.name}</b><span>${x.subtitle[lang]}</span></a>`).join("")}</div>
+    </section>
+    <section class="block">
+      <p class="k">02 — ${t.expTitle}</p>
+      <div class="jobs">${P.jobs.map((j) => `<div class="job"><div><b>${j.org[lang]}</b><span>${j.role[lang]}${j.dates ? " · " + j.dates[lang] : ""}</span></div><p>${j.line[lang]}</p></div>`).join("")}</div>
+    </section>
+    <section class="contact" id="contact">
+      <p class="k">03 — ${t.contactTitle}</p>
+      <p>${t.contactBody}</p>
+      <a class="mail" href="${mail}">${P.email}</a>
+      <div class="actions"><a class="btn" href="${mail}">${t.cta}</a><a class="btn ghost" href="${P.linkedin}">${t.linkedin}</a></div>
+    </section>
+    <footer><span>${t.footer}</span><span>${t.proposal}</span></footer>
+  </div>`;
+</script>
+</body>
+</html>

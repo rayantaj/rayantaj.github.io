@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- T-225 comparison film: three PROPOSED portfolio directions. Stills are the
+     drawn boards in stills/ (CoreText renders of concepts/*.html content).
+     Timeline here is the source of truth; ../concepts-comparison.mp4 was
+     rendered from the same timeline with ffmpeg because no browser engine can
+     start in the delivery sandbox (see ../COMPARISON.md). -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #111; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #111; }
+  .scene { position: absolute; inset: 0; }
+  .scene img { width: 1920px; height: 1080px; display: block; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="t225-compare" data-width="1920" data-height="1080" data-fps="30" data-duration="27">
+  <div id="intro" class="clip scene" data-start="0" data-duration="4.5" data-track-index="0" data-track-kind="graphics" style="z-index:1"><img id="intro-img" data-var-src="stills/intro.png" src="stills/intro.png" alt="Three directions"></div>
+  <div id="signal" class="clip scene" data-start="4" data-duration="6.5" data-track-index="1" data-track-kind="graphics" style="z-index:2"><img id="signal-img" src="stills/a-signal.png" alt="A Signal"></div>
+  <div id="ledger" class="clip scene" data-start="10" data-duration="6.5" data-track-index="0" data-track-kind="graphics" style="z-index:3"><img id="ledger-img" src="stills/b-ledger.png" alt="B Ledger"></div>
+  <div id="shelf" class="clip scene" data-start="16" data-duration="6.5" data-track-index="1" data-track-kind="graphics" style="z-index:4"><img id="shelf-img" src="stills/c-shelf.png" alt="C Shelf"></div>
+  <div id="outro" class="clip scene" data-start="22" data-duration="5" data-track-index="0" data-track-kind="graphics" style="z-index:5"><img id="outro-img" src="stills/outro.png" alt="Recommendation"></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  // 0.5 s cross-fades; each concept still pushes in 4% over its time on screen.
+  [["#signal-img", 4], ["#ledger-img", 10], ["#shelf-img", 16]].forEach(([id, t]) => {
+    tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, t);
+    tl.fromTo(id, { scale: 1 }, { scale: 1.04, duration: 6.5, ease: "none", transformOrigin: "50% 40%" }, t);
+  });
+  tl.fromTo("#intro-img", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0);
+  tl.fromTo("#outro-img", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 22);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["t225-compare"] = tl;
+</script>
+</body>
+</html>
