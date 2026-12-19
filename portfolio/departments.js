@@ -8,9 +8,10 @@ const displays={
  about:group(world,-5.38,0,5.49,pi)
 };
 Object.assign(targets,displays);
-const collections={fridge:[0,1,2,3,4,5],cans:[6,7,8]},meta={},webDoors=[],pulls=[];
+const meta={},webDoors=[],pulls=[];
 let webOpen=false,webHinge=0,pour=null;
-const sectionOf=id=>id<6?'fridge':id<9?'cans':id===9?'checkout':meta[id]?.key;
+const sectionOf=id=>id<appCount?'fridge':id<cashierId?'cans':id===cashierId?'checkout':meta[id]?.key;
+const emptySection=key=>collections[key]?.length===0;
 const colors7=[seven.orange,seven.green,seven.red];
 const stockPaper='#fffae8',printInk='#113b38',sunny='#ffce3e';
 function coverArt(key,a,i){
@@ -96,16 +97,11 @@ for(const [key,p] of Object.entries(displays)){
  sign(p,inRow?rowTitleY:2.491,labelZ,w,rowTitleH,s.sign,sx);
  for(const z of [-1,1])box(p,.68*z,2.327,.318,.054,.25,.08,gold);
 }
-const putItem=(p,id,x,y,z,k,tilt=0)=>{
- const o=productModels[id].clone();
- put(o,p,x,y,z);o.scale.setScalar(k);o.rotation.z=tilt;
- shadow(p,x,y+.005,z,.92*k,.68*k);return o
-};
 function portfolioLabel(p,id,x,y,z,w){
  const a=meta[id].item;
  plane(p,x,y,z,w,.121,stamp(a.title,stockPaper,printInk,512,90,68))
 }
-// The web cooler uses hinged panes. A row of juice boxes represents one website.
+// Each website gets one carton, visible through the glass beside the handles.
 {
  const p=displays.web;
  box(p,0,1.274,-.348,2.157,2.482,.177,'#c6f9ec');
@@ -116,13 +112,15 @@ function portfolioLabel(p,id,x,y,z,w){
  box(p,0,.144,0,2.162,.276,.905,seven.red,.036);
  for(let i=0;i<4;i++)box(p,0,.065+i*.042,.456,1.883,.018,.018,'#771e26');
  box(p,0,2.395,.01,2.143,.244,.9,seven.red,.021);
- for(let r=0;r<3;r++){
-  const id=collections.web[r%collections.web.length],y=1.692-r*.66;
-  box(p,0,y-.067,.033,1.97,.128,.81,seven.pine,.01);
-  for(let j=-2;j<=2;j++)putItem(p,id,.367*j,y,.196,.533);
-  portfolioLabel(p,id,0,y-.069,.452,1.21);
-  hit(p,0,y+.223,.342,1.935,.627,.229,id);
- }
+ const shelves=[1.692,1.032,.372];
+ for(const y of shelves)box(p,0,y-.067,.033,1.97,.128,.81,seven.pine,.01);
+ const slots=[[-.46,shelves[1]],[.46,shelves[1]],[-.46,shelves[0]]];
+ collections.web.forEach((id,i)=>{
+  const [x,y]=slots[i];
+  putItem(p,id,x,y,.196,.48);
+  portfolioLabel(p,id,x,y-.069,.452,.84);
+  hit(p,x,y+.19,.36,.5,.59,.18,id)
+ });
  const pane=paint(256,512,(g,w,h)=>{
   fill(g,'#98f3ff2b',0,0,w,h);g.rotate(.465);
   for(let x of [217,265])fill(g,'#ffffff4a',x,-222,x===217?34:9,850)
@@ -138,6 +136,27 @@ function portfolioLabel(p,id,x,y,z,w){
   leaf.traverse(o=>o.castShadow=false)
  }
  hit(p,0,1.276,.492,2.114,2.105,.043,'webGlass')
+}
+// Mount the notice in front of the handles or on the face of the empty shelf.
+for(const key of Object.keys(collections)){
+ if(emptySection(key)){
+  const z={fridge:.81,web:.64,cans:.56,lab:.66,about:.22}[key]||.5;
+  const notice=group(targets[key],0,1.38,z);
+  notice.name='maintenance-sign';
+  notice.rotation.z=-.045;
+  box(notice,0,0,0,1.61,.46,.048,printInk,.025);
+  const label=paint(768,200,(g,w,h)=>{
+   fill(g,stockPaper,0,0,w,h);
+   for(const y of [0,h-22]){
+    fill(g,sunny,0,y,w,22);
+    for(let x=0;x<w;x+=48){
+     g.beginPath();g.moveTo(x,y);g.lineTo(x+23,y);g.lineTo(x+43,y+22);g.lineTo(x+20,y+22);g.closePath();g.fillStyle=printInk;g.fill()
+    }
+   }
+   txt(g,'Under maintenance',w/2,h/2,72,printInk,w-42)
+  },true);
+  plane(notice,0,0,.026,1.56,.41,label)
+ }
 }
 function coolerPosition(f){
  const p=displays.web,a=p.rotation.y;
@@ -157,25 +176,24 @@ for(const key of ['source','deals','mag']){
  box(p,0,.152,.004,2.154,.289,.84,c,.026);
  plane(p,0,.162,.43,2.061,.13,bandMaterial);
  for(const v of [-1,1])box(p,1.033*v,1.266,-.004,.1,2.225,.818,c,.021);
- for(let r=0;r<3;r++){
-  const id=collections[key][r%collections[key].length],y=1.724-.674*r;
+ const levels=[1.724,1.05,.376],ids=collections[key];
+ for(const y of levels){
   box(p,0,y-.079,.005,2.059,.143,.884,sale?sunny:wood,.014);
   box(p,0,y-.064,.453,2.049,.142,.021,c);
-  for(let j=-1;j<=1;j++){
-   const item=putItem(p,id,j*.621,y,.114,mag?.644:.632,sale?.065*j:0);
-   if(mag)item.rotation.x=-.19;
-   if(!sale&&!mag)box(p,.62*j,y+.031,.332,.529,.035,.048,silver)
-  }
-  if(sale)for(let j of [-1,1]){
-   plane(p,j*.792,y-.066,.472,.349,.19,stamp(meta[id].item.mark,sunny,'#ac1814',224,118,86)).rotation.z=.123*j
-  }
-  if(mag)box(p,0,y+.08,.25,1.955,.036,.033,gold);
-  portfolioLabel(p,id,0,y-.065,.468,sale?1.087:1.515);
-  hit(p,0,y+.228,.364,1.956,.653,.221,id)
+  if(mag)box(p,0,y+.025,.39,1.955,.028,.033,gold);
  }
+ ids.forEach((id,i)=>{
+  const y=levels[ids.length===1?1:i];
+  const item=putItem(p,id,0,y,mag?.33:.246,.565);
+  if(mag)item.rotation.x=-.14;
+  else if(sale)plane(p,.792,y-.066,.472,.349,.19,stamp(meta[id].item.mark,sunny,'#ac1814',224,118,86)).rotation.z=.123;
+  else box(p,0,y+.02,.392,.529,.035,.048,silver);
+  portfolioLabel(p,id,0,y-.065,.468,.84);
+  hit(p,0,y+.228,.364,.72,.653,.221,id)
+ });
  box(p,0,2.308,.01,2.09,.085,.881,c)
 }
-// Slush machine with three separate hoppers, sugar crystals, pull handles and a drip tray.
+// Each experiment adds a hopper, a lever and a cup to the shared machine.
 {
  const p=displays.lab;
  box(p,0,.493,0,2.08,.98,.934,seven.pine,.055);
@@ -184,7 +202,7 @@ for(const key of ['source','deals','mag']){
  box(p,0,1.103,.252,1.985,.106,.73,printInk,.03);
  for(let k=-11;k<=11;k++)box(p,k*.082,1.16,.281,.039,.017,.585,silver);
  plane(p,0,.853,.471,2.033,.158,bandMaterial);
- plane(p,0,.444,.473,1.688,.383,stamp('PULL A LEVER',seven.pine,stockPaper,704,173,76));
+ if(!emptySection('lab'))plane(p,0,.444,.473,1.688,.383,stamp('PULL A LEVER',seven.pine,stockPaper,704,173,76));
  box(p,0,2.316,.032,2.079,.134,.826,printInk,.047);
  collections.lab.forEach((id,i)=>{
   const x=(i-(collections.lab.length-1)/2)*.658,a=meta[id].item;
@@ -208,9 +226,11 @@ for(const key of ['source','deals','mag']){
  const p=displays.about,id=collections.about[0];
  box(p,0,1.378,-.136,1.842,2.322,.367,wood,.057);
  box(p,0,1.416,.105,1.722,1.821,.141,seven.pine,.038);
- putItem(p,id,0,.61,.307,1.836,-.026);
  box(p,0,.42,.132,2.02,.126,.86,wood,.02);
  for(const s of [-1,1])daisies(p,s*.813,.488,.354,.771);
- hit(p,0,1.451,.405,1.626,1.777,.13,id);
- plane(p,0,.21,.106,1.717,.168,stamp('TEAM   /   01',seven.pine,cream,512,64,45))
+ if(!emptySection('about')){
+  putItem(p,id,0,.61,.307,1.836,-.026);
+  hit(p,0,1.451,.405,1.626,1.777,.13,id);
+  plane(p,0,.21,.106,1.717,.168,stamp('TEAM   /   01',seven.pine,cream,512,64,45))
+ }
 }

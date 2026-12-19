@@ -1,38 +1,57 @@
 const productModels=[],doors=[];
+const isCarton=id=>['run4milk','planner'].includes(catalog.apps[id]?.id);
 function label(i,isCan){
- const [name,, , ,bg,fg]=data[i];
- return paint(1024,448,(g,w,h)=>{
+ const [name,, , ,bg,fg,id]=data[i];
+ const job=isCan&&catalog.experience[i-appCount];
+ const material=paint(1024,448,(g,w,h)=>{
  fill(g,bg,0,0,w,h);for(let x=-440;x<1100;x+=44){g.beginPath();g.moveTo(x,448);g.lineTo(x+440,0);g.strokeStyle='#ffffff0d';g.lineWidth=18;g.stroke()}
  for(const y of [10,22,426,438])fill(g,fg,0,y,w,4);
  if(isCan){
-   txt(g,'★   ★   ★',512,87,42,fg,312);txt(g,name,512,198,97,fg,372);
-   fill(g,fg,356,268,312,68,35);txt(g,'iOS ENGINEERING',512,304,28,bg,267);
-   txt(g,'R I Y A D H',512,384,21,fg,225)
+   txt(g,'★   ★   ★',512,126,42,fg,268);
+   txt(g,name,512,265,73,fg,348);
+   fill(g,fg,366,328,292,55,28);txt(g,'iOS ENGINEERING',512,358,27,bg,256);
  }else{
    txt(g,name,512,111,88,fg,381);
    disc(g,fg,512,256,87);disc(g,bg,512,256,77);
-   if(i===1){disc(g,fg,506,257,47);disc(g,bg,525,240,44);txt(g,'✦',548,238,29,fg)}
-   if(i===2)txt(g,'24h',512,259,59,fg);
-   if(i===4)txt(g,'♥',512,261,96,fg);
-   if(i===5)txt(g,'>_',512,250,64,fg);
-   txt(g,['','JOURNAL','SAVINGS','','WISHLIST','DEV TOOLS'][i],512,388,28,fg,294);
+   if(id==='the-nook'){disc(g,fg,506,257,47);disc(g,bg,525,240,44);txt(g,'✦',548,238,29,fg)}
+   else if(id==='pennythewise')txt(g,'24h',512,259,59,fg);
+   else if(id==='just-for-meee')txt(g,'♥',512,261,96,fg);
+   else txt(g,id==='agenthq'?'>_':name[0],512,250,64,fg);
+   const tags={'the-nook':'JOURNAL',pennythewise:'SAVINGS','just-for-meee':'WISHLIST',agenthq:'MAC STUDIO'};
+   txt(g,tags[id]||data[i][1].toUpperCase(),512,388,28,fg,294);
  }
  for(let x of [124,900]){
   txt(g,'B A Q A L A',x,89,23,fg);for(let j=0;j<8;j++)fill(g,fg,x-67,124+j*18,135-rnd()*38,5);
   for(let j=0;j<35;j++)fill(g,fg,x-70+j*4,312,1+rnd()*2,55)
  }
  grit(g,w,h,1900);
- })
+ });
+ // The shelf and inspection models share the same curved label texture.
+ if(job?.logo){
+  const logo=new Image();
+  logo.onload=()=>{
+   const g=material.map.image.getContext('2d');
+   const wide=job.wordmark,w=wide?266:128,h=wide?73:148;
+   fill(g,bg,366,84,292,83);
+   fill(g,'white',512-w/2-12,126-h/2-12,w+24,h+24,wide?21:40);
+   g.drawImage(logo,512-w/2,126-h/2,w,h);
+   material.map.needsUpdate=true;
+   invalidate()
+  };
+  logo.src=companyLogos[job.logo]
+ }
+ return material
 }
 function packageModel(i){
  const p=new T.Group(),bg=data[i][4],fg=data[i][5];
- if(i===0||i===3){
+ if(isCarton(i)){
+  const milk=catalog.apps[i].id==='run4milk';
   box(p,0,.322,0,.536,.644,.52,fg,.012);
   const front=paint(384,448,(g,w,h)=>{
-    fill(g,fg,0,0,w,h);txt(g,data[i][0],192,91,80,i===0?green:bg,341,'Arial',900);
-    if(!i)mascot(g,192,255,1.28);
+    fill(g,fg,0,0,w,h);txt(g,data[i][0],192,91,80,milk?green:bg,341,'Arial',900);
+    if(milk)mascot(g,192,255,1.28);
     else{fill(g,bg,82,172,220,180,20);fill(g,fg,91,215,202,128,10);txt(g,'31',192,286,107,bg)}
-    fill(g,bg,0,390,w,58);txt(g,i===0?'GROCERY LISTS':'DAILY PLANS',192,418,25,'#fff3da',320)
+    fill(g,bg,0,390,w,58);txt(g,milk?'GROCERY LISTS':'DAILY PLANS',192,418,25,'#fff3da',320)
   });
   plane(p,0,.325,.261,.53,.635,front);plane(p,0,.325,-.261,.53,.635,front).rotation.y=pi;
   for(let s of [-1,1]){
@@ -42,11 +61,11 @@ function packageModel(i){
   const ends=new T.BufferGeometry();
   ends.setAttribute('position',new T.BufferAttribute(new Float32Array([-.268,.644,.262,-.268,.644,-.262,-.268,.848,0,.268,.644,-.262,.268,.644,.262,.268,.848,0]),3));
   ends.computeVertexNormals();
-  const endMaterial=mat(i===0?'#e76418':'#3863b5').clone();endMaterial.side=T.DoubleSide;
+  const endMaterial=mat(milk?'#e76418':'#3863b5').clone();endMaterial.side=T.DoubleSide;
   mesh(p,ends,endMaterial,0,0,0);
   box(p,0,.876,0,.53,.069,.032,bg,.006);cyl(p,.079,.79,.145,.063,.059,'#fffdec').rotation.x=.916;
  }else{
-  const isCan=i>5,r=isCan?.355:.302;
+  const isCan=i>=appCount,r=isCan?.355:.302;
   const height=isCan?.94:.88;
   cyl(p,0,height*.5,0,r*.932,height, silver,r*.932,40);
   cyl(p,0,height*.5,0,r,height-.133,label(i,isCan),r,52).rotation.y=pi;
@@ -59,7 +78,13 @@ function packageModel(i){
  }
  return p;
 }
-for(let i=0;i<9;i++)productModels.push(packageModel(i));
+for(let i=0;i<cashierId;i++)productModels.push(packageModel(i));
+function putItem(p,id,x,y,z,k,tilt=0){
+ const o=productModels[id].clone();
+ o.userData.stockId=id;
+ put(o,p,x,y,z);o.scale.setScalar(k);o.rotation.z=tilt;
+ shadow(p,x,y+.005,z,.92*k,.68*k);return o
+}
 // Keep both cooler doors and the front edge of the shelving on a single plane.
 const rowFront=-1.49,rowTitleY=2.433,rowTitleH=.248;
 const fridge=group(world,-2.63,0,rowFront-.591),shelf=group(world,0,0,rowFront-.51),counter=group(world,2.64,0,-.95,-.32);
@@ -84,16 +109,13 @@ for(let row=0;row<3;row++){
  let y=shelfY[row];box(fridge,0,y-.045,.052,2.15,.09,.824,'#7bdaca');
  box(fridge,0,y-.064,.479,2.13,.115,.049,seven.pine,.009);
  box(fridge,0,y+.49,.364,2.097,.024,.06,cold);
- for(let side=0;side<2;side++){
-  const n=row*2+side,x=side?.535:-.535;
-  for(let k=-1;k<=1;k++){
-   let o=productModels[n].clone();o.position.set(x+k*.321,y,.22);o.scale.setScalar(.477);fridge.add(o);
-   shadow(fridge,x+k*.321,y+.002,.22,.45,.373)
-  }
-  plane(fridge,x,y-.066,.508,.95,.105,stamp(data[n][0],'#fffce3','#163856',512,62,49));
-  hit(fridge,x,y+.174,.339,1.014,.565,.29,n);
- }
 }
+collections.fridge.forEach(id=>{
+ const y=shelfY[appCount<=2?1:Math.floor(id/2)],x=id%2?.535:-.535;
+ putItem(fridge,id,x,y,.22,.49);
+ plane(fridge,x,y-.066,.508,.8,.105,stamp(data[id][0],'#fffce3','#163856',512,62,49));
+ hit(fridge,x,y+.174,.339,.52,.565,.29,id)
+});
 for(let s of [-1,1]){
  const door=group(fridge,s*1.084,1.21,.568);
  const glass=paint(224,400,(g,w,h)=>{
@@ -117,12 +139,12 @@ for(let y of [.276,.63,1.016,1.831,2.204]){
  box(shelf,0,y+.033,.518,2.38,.012,.024,seven.orange);
 }
 sign(shelf,rowTitleY,.467,2.397,rowTitleH,'EXPERIENCE','#c82625');
-for(let k=0;k<3;k++){
- const x=(k-1)*.714, o=productModels[k+6].clone();o.scale.setScalar(.747);o.position.set(x,1.065,.163);shelf.add(o);
- shadow(shelf,x,1.062,.17,.79,.75);
- plane(shelf,x,1.008,.525,.66,.091,stamp(data[k+6][0],cream,'#643114',384,60,47));
- hit(shelf,x,1.404,.332,.705,.834,.4,k+6)
-}
+collections.cans.forEach((id,i)=>{
+ const x=(i-(collections.cans.length-1)/2)*.714;
+ putItem(shelf,id,x,1.065,.163,.747);
+ plane(shelf,x,1.008,.525,.66,.091,stamp(data[id][0],cream,'#643114',384,60,47));
+ hit(shelf,x,1.404,.332,.705,.834,.4,id)
+});
 box(shelf,0,1.764,.376,2.136,.022,.045,warm);
 point(shelf,0,1.805,.75,'#fff3c1',.69,2.6);
 hit(shelf,0,1.291,.056,2.409,2.512,.717,'cans');

@@ -168,10 +168,6 @@ function arrange(parent,y,width,depth,ids,headroom,tagged){
   }
  }
 }
-// Keep the central band free for the three experience cans.
-arrange(shelf,.318,2.16,.441,['pasta0','tomato3','milk3','sugar0'],.248,false);
-arrange(shelf,.672,2.16,.436,['oman0','ramen5','pepper1','ramen2'],.287,false);
-arrange(shelf,1.873,2.16,.444,['tea2','coffee2','suntop4','juice4'],.27,false);
 // Perforated backing, shadow under the shelf above, and a narrow metal price rail.
 const backing=paint(768,128,(g,w,h)=>{
  const c=g.createLinearGradient(0,0,0,h);

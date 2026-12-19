@@ -50,7 +50,7 @@ const seal=paint(768,768,g=>{
 const medallion=plane(curtain,0,0,-2.21,1,1,seal);medallion.renderOrder=1;
 const holder=group(overlay);
 const inspectionModels=productModels.map((original,i)=>{
- let o=original.clone();o.position.y=i===9?-.32:i<6?-.446:-.47;
+ let o=original.clone();o.position.y=i===cashierId?-.32:i<appCount?-.446:-.47;
  o.traverse(child=>{if(child.isMesh)child.renderOrder=10});
  holder.add(o);o.visible=false;return o
 });
@@ -144,7 +144,7 @@ function layoutItem(){
  let centerX=width*(width<=750?.21:.24),centerY=height*.5;
  if(narrow){centerX=width*.5;centerY=(height-q('.note').offsetHeight-20)*.53;img.style.top=centerY+'px'}
  else img.style.top='';
- const app=selected<6;
+ const app=selected<appCount;
  if(app){
    centerX=narrow?width/2:width*(width<=750?.195:.21);
    centerY=narrow?151:height*.46;
@@ -157,7 +157,7 @@ function layoutItem(){
  const units=span/height*2*half;
  medallion.position.set(holder.position.x*2.21/2.2,holder.position.y*2.21/2.2,-2.21);
  medallion.scale.setScalar(units*(narrow?1.69:1.87));
- holder.scale.setScalar(units*(selected===9?1.04:1.07))
+ holder.scale.setScalar(units*(selected===cashierId?1.04:1.07))
 }
 function invalidate(){dirty=true;if(!wake)wake=requestAnimationFrame(tick)}
 function tooltip(value,temporary=0){
@@ -185,7 +185,10 @@ function refresh(){
  back.setAttribute('aria-label',street?'Back to shop':'Walk back to the entrance');
  q('[data-action=browse]').hidden=!collections[station]||collections[station].length<2;
  use.textContent=street?'Open door':racks[station]?(aisleZoom?'Step back':rackNames[nextRack[station]]+' →'):station==='fridge'?(opened?'Close fridge':'Open fridge'):station==='cans'?'Pick a can':'Contact me';
- if(displays[station])use.textContent=station==='web'?(webOpen?'Close web fridge':'Open web fridge'):station==='lab'?'Pull a lever':station==='about'?'Meet Rayan':station==='mag'?'Read an issue':station==='deals'?'Check discounts':'Open a pack';
+ use.disabled=emptySection(station);
+ if(use.disabled)use.textContent='Under maintenance';
+ else if(station==='web')use.textContent=webAction();
+ else if(displays[station])use.textContent=station==='lab'?'Pull a lever':station==='about'?'Meet Rayan':station==='mag'?'Read an issue':station==='deals'?'Check discounts':'Open a pack';
  if(petKey(station))use.textContent='Play with '+petNames[+station[3]];
  el.style.cursor='grab';invalidate()
 }
@@ -203,7 +206,11 @@ function tryEntrance(){
  if(station==='street'){rattle();return}
  go('street');journey.knock=true
 }
+function webAction(){
+ return webOpen?'Close web fridge':'Open web fridge'
+}
 function toggleWeb(){
+ if(emptySection('web'))return;
  webOpen=!webOpen;index.hidden=true;
  say.textContent=webOpen?'Web fridge open. Choose a juice carton.':'Web fridge closed.';
  tooltip(webOpen?'Pick a juice carton':'',1300);refresh()
@@ -221,13 +228,15 @@ function playCat(id){
  else {go(id);if(journey)journey.toy=true}
 }
 function toggleDoor(){
+ if(emptySection('fridge'))return;
  opened=!opened;index.hidden=true;say.textContent=opened?'The fridge is open. Pick a drink.':'Fridge closed.';
  tooltip(opened?'Pick a drink':'',1500);refresh()
 }
 function browse(){
- if(station==='checkout'){pick(9);return}
+ if(station==='checkout'){pick(cashierId);return}
+ if(!collections[station]?.length)return;
+ if(collections[station].length===1){serve(collections[station][0]);return}
  if(station==='web'&&!webOpen){webOpen=true;webHinge=1}
- if(!collections[station])return;
  if(station==='fridge'&&!opened){opened=true;hinge=1}
  index.hidden=!index.hidden;
  tooltip('');resetInput();
@@ -242,11 +251,11 @@ function browse(){
 function action(name){
  if(name==='menu'){menu(directory.hidden);return}
  if(!directory.hidden)menu(false);
+ if(name==='use'&&emptySection(station))return;
  if(name==='use'&&petKey(station)){playCat(station);return}
  if(name==='use'&&displays[station]){
    if(station==='web')toggleWeb();
    else if(station==='lab'){const ids=collections.lab;serve(ids[Math.floor(rnd()*ids.length)])}
-   else if(collections[station].length===1)serve(collections[station][0]);
    else browse();return
  }
  if(name==='close'){putBack();return}
@@ -256,7 +265,7 @@ function action(name){
   if(!guide.hidden)q('.guide button').focus({preventScroll:true});return
  }
  if(name==='picture'||name==='peek'){
-   if(selected!==9){setPicture(!picture)}
+   if(selected!==cashierId){setPicture(!picture)}
    else putBack();return
  }
  if(name==='next'){
@@ -265,16 +274,19 @@ function action(name){
  if(name==='traffic'){driving=!driving;say.textContent=driving?'Traffic resumed.':'Traffic paused.';refresh();return}
  if(name==='use'&&station==='street'){tryEntrance();return}
  if(name==='use'&&racks[station]){go(aisleZoom?station:nextRack[station]);return}
- if(name==='use'){if(station==='fridge')toggleDoor();else if(station==='cans')browse();else if(station==='checkout')pick(9);return}
+ if(name==='use'){if(station==='fridge')toggleDoor();else if(station==='cans')browse();else if(station==='checkout')pick(cashierId);return}
  if(name==='browse'){browse();return}
  if(name==='home'||targets[name]){index.hidden=true;go(name==='home'?'':name)}
 }
 function setPicture(show){
  picture=show;img.hidden=!show;holder.visible=!show;
  q('[data-action=picture]').textContent='Back to shop';
- q('.peek span').textContent=show?'View drink':'View app';
+ const app=catalog.apps[selected];
+ q('.peek path').setAttribute('d',app?.desktop?'M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM12 17v4m-4 0h8':'M8.5 2h7q3 0 3 3v14q0 3-3 3h-7q-3 0-3-3V5q0-3 3-3ZM10 18.5h4');
+ q('.peek span').textContent=show?'View drink':app?.desktop?'View board':'View app';
+ q('.private-label').textContent=show&&app?.previewNote?'Private project · '+app.previewNote:'Private project';
  q('.peek').setAttribute('aria-pressed',String(show));medallion.visible=!show;
- if(show){img.src=shots[selected];img.alt=data[selected][0]+' app preview'}
+ if(show){img.src=shots[selected];img.alt=app.title+(app.desktop?' task board':' app preview')}
  layoutItem();invalidate()
 }
 function fillProfile(id){
@@ -292,13 +304,15 @@ function fillProfile(id){
  if(m){
   const url=a.url||(m.key==='mag'?contacts[3][2]:'');
   if(url){
-   external.href=url;external.hidden=false;
-   external.textContent=({web:'Visit website ↗',source:'View on GitHub ↗',mag:a.url?'Read article ↗':'Substack ↗',about:'Portfolio ↗'})[m.key]||'Open ↗'
+   const local=bridge&&a.isPortfolio;
+   external.href=local?'#portfolio':url;external.hidden=false;
+   external.target=local?'_self':'_blank';
+   external.textContent=local?'Open the index →':({web:'Visit website ↗',source:'View on GitHub ↗',mag:a.url?'Read article ↗':'Substack ↗',about:'Portfolio ↗'})[m.key]||'Open ↗'
   }
   if(a.demo)q('.note small').textContent='DEMO  /  '+a.tag
  }
  if(!app)return;
- q('.item-no').textContent='FRIDGE  /  '+String(id+1).padStart(2,'0')+' OF 06';
+ q('.item-no').textContent='FRIDGE  /  '+String(id+1).padStart(2,'0')+' OF '+String(appCount).padStart(2,'0');
  const icon=q('.app-icon');
  icon.src=info.icon;icon.alt=item[0]+' icon';icon.classList.toggle('mark',!info.store);
  q('.origin').textContent=info.story;q('.vision').textContent=info.vision;
@@ -312,14 +326,14 @@ function pick(id){
  selected=id;resetInput();index.hidden=true;detail.hidden=false;
  play.classList.add('reading');inspectionModels.forEach((o,i)=>o.visible=i===id);
  const a=data[id];q('.note small').textContent=a[1];q('.note h2').textContent=a[0];fillProfile(id);
- if(id!==9&&!visited.includes(id))visited.push(id);
- detail.classList.toggle('contact',id===9);q('.tally').hidden=id!==9||!visited.length;
+ if(id!==cashierId&&!visited.includes(id))visited.push(id);
+ detail.classList.toggle('contact',id===cashierId);q('.tally').hidden=id!==cashierId||!visited.length;
  q('.tally').textContent='Your basket · '+visited.slice(-3).map(n=>data[n][0]).join(' / ')+(visited.length>3?' + '+(visited.length-3):'');
  q('.story').textContent=a[2];q('.tech').textContent=a[3];
- q('[data-action=picture]').hidden=id!==9;
- q('[data-action=next]').hidden=id===9||collections[sectionOf(id)]?.length===1;
- q('[data-action=next]').textContent=id<6?'Next drink →':id<9?'Next can →':'Next →';
- inspectYaw=id===9?-.14:id===0||id===3?-.36:-.09;inspectTilt=.13;taken=reduce.matches?1:0;
+ q('[data-action=picture]').hidden=id!==cashierId;
+ q('[data-action=next]').hidden=id===cashierId||collections[sectionOf(id)]?.length===1;
+ q('[data-action=next]').textContent=id<appCount?'Next drink →':id<cashierId?'Next can →':'Next →';
+ inspectYaw=id===cashierId?-.14:isCarton(id)?-.36:-.09;inspectTilt=.13;taken=reduce.matches?1:0;
  tooltip('');say.textContent=a[0]+' — '+a[2];
  setPicture(false);resize();refresh();
  q('.putback').focus({preventScroll:true})
@@ -443,12 +457,12 @@ function raycast(nx,ny){
   }
   if(typeof id==='number'){
     if(sectionOf(id)==='web'&&(!webOpen||webHinge<.75))continue;
-    if(id<6&&(!opened||hinge<.74))continue;
+    if(id<appCount&&(!opened||hinge<.74))continue;
     return {id}
   }
   if(racks[id])return {id,p:h.point};
   if(id==='fridge'&&opened){
-    const item=hits.find(k=>typeof k.object.userData.id==='number'&&k.object.userData.id<6);
+    const item=hits.find(k=>typeof k.object.userData.id==='number'&&k.object.userData.id<appCount);
     if(item&&hinge>.72)return {id:item.object.userData.id}
   }
   return {id}
@@ -480,7 +494,6 @@ function interact(hit){
   if(station!==area){go(area);return}
   if(typeof id==='number')serve(id);
   else if(area==='web')toggleWeb();
-  else if(collections[area].length===1)serve(collections[area][0]);
   else browse();return
  }
  if(racks[id]){
@@ -488,12 +501,12 @@ function interact(hit){
   const [u]=toLocal(racks[id],p.x,p.z),edge=id==='drinks'?.76:id==='snacks'?.98:1.08;
   go(id,{u:clamp(u,-edge,edge),v:clamp(p.y,.56,1.99)});return
  }
- const type=typeof id==='number'?id<6?'fridge':'cans':id;
+ const type=typeof id==='number'?sectionOf(id):id;
  if(!nearby(type)){go(type);return}
  if(station!==type){station=type;refresh()}
  if(typeof id==='number'){pick(id);return}
  if(type==='fridge'){toggleDoor();return}
- if(type==='checkout'){pick(9);return}
+ if(type==='checkout'){pick(cashierId);return}
  browse()
 }
 function nameOf(hit){
@@ -503,7 +516,8 @@ function nameOf(hit){
  if(typeof k==='string'&&k.startsWith('social'))return contactSpots[+k.slice(6)].label;
  if(k==='street')return 'Open door';
  if(petKey(k))return 'Play with '+petNames[+k[3]];
- if(displays[k])return k==='web'&&station==='web'?(webOpen?'Close web fridge':'Open web fridge'):sections[k].name;
+ if(emptySection(k))return 'Under maintenance';
+ if(displays[k])return k==='web'&&station==='web'?webAction():sections[k].name;
  if(typeof k==='number')return data[k][0];
  if(racks[k])return station===k?(aisleZoom?'Step back':'Look closer'):'Browse '+rackNames[k].toLowerCase();
  if(!nearby(k))return {fridge:'Walk to the fridge',cans:'Browse experience cans',checkout:'Walk to the cashier'}[k];
@@ -582,10 +596,11 @@ function key(e){
  if(selected>=0){if(k==='arrowright'||k==='arrowleft'){inspectYaw+=k==='arrowright'?.35:-.35;invalidate();e.preventDefault()}return}
  if(!closed())return;
  if(k==='e'&&!e.repeat){
+   if(emptySection(station))return;
    if(petKey(station))playCat(station);
    else if(station==='web'&&!webOpen)toggleWeb();
    else if(station==='fridge'&&!opened)toggleDoor();
-   else if(station==='fridge'&&opened&&raycast(0,0)?.id==='fridge')browse();
+   else if(collections[station]?.length===1||(station==='fridge'&&raycast(0,0)?.id==='fridge'))browse();
    else interact(raycast(0,0));return
  }
  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){
@@ -640,8 +655,10 @@ function drawFrame(time){
     else say.textContent='A sign hangs on the glass doors. '+exitMessage
    }
    if(station==='checkout')say.textContent='Choose GitHub, email, X or Substack above the register, or open my contact card.';
-   if(station==='cans')say.textContent='Pick an experience can.';
-   if(displays[station])say.textContent=sections[station].name+'. '+use.textContent+'.';
+   if(collections[station]){
+    const name=sections[station]?.name||(station==='fridge'?'App fridge':'Experience');
+    say.textContent=name+'. '+use.textContent+'.'
+   }
    if(petKey(station)){
     const animal=cats[+station[3]];
     say.textContent='Meet '+animal.name;
@@ -696,7 +713,7 @@ function drawFrame(time){
     const lift=1-ease(taken);
     const item=inspectionModels[selected];
     item.scale.setScalar(1-lift*.29-bounce*.18);
-    item.position.y=-(selected===9?.32:selected<6?.446:.47)*item.scale.y;
+    item.position.y=-(selected===cashierId?.32:selected<appCount?.446:.47)*item.scale.y;
     holder.rotation.set(inspectTilt,inspectYaw+lift*.85,-.071+.135*bounce,'XYZ');
     renderer.render(overlay,eye)
   }

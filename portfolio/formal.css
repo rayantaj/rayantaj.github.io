@@ -42,16 +42,31 @@
 .rt-paper nav button{white-space:nowrap;font-size:clamp(14px,1.65cqw,16px);font-weight:500;letter-spacing:-.02em;color:var(--gray);position:relative}
 .rt-paper nav button[aria-pressed=true]{color:var(--ink)}
 .rt-paper nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}
-.rt-paper button.project{display:grid;grid-template-columns:7% 42% 1fr 24px;align-items:center;justify-items:start;width:100%;text-align:left;gap:0;min-height:clamp(59px,7.2cqw,76px);border-bottom:1px solid var(--rule)}
+.rt-paper button.project{display:grid;grid-template-columns:6% auto 1fr 43% 24px;align-items:center;justify-items:start;width:100%;text-align:left;gap:0;min-height:clamp(62px,7.8cqw,78px);border-bottom:1px solid var(--rule)}
+.rt-paper .p-app-icon{display:block;flex:none;width:clamp(36px,4.7cqw,46px);aspect-ratio:1;object-fit:contain;margin-right:clamp(12px,1.75cqw,18px)}
+.rt-paper .p-app-icon.mark{background:#172938;padding:0.38em;border-radius:23%}
 .rt-paper .row-num,.rt-paper .count,.rt-paper .excerpt small{font:400 clamp(11px,1.3cqw,13px)/1.5 ui-monospace,Menlo,monospace;color:var(--gray);letter-spacing:.02em}
 .rt-paper .project strong{font-size:clamp(19px,2.7cqw,27px);font-weight:500;letter-spacing:-.03em}
 .rt-paper .tagline{font-size:clamp(14px,1.7cqw,16px);color:var(--gray);letter-spacing:-.018em}
 .rt-paper .arrow,.rt-paper .stepper button{font:400 23px/1 Arial,sans-serif;justify-self:end}
 .rt-paper .project:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .rt-paper .project:hover .arrow{transform:translateX(3px)}
+.rt-paper .maintenance{padding:24px 0;color:var(--gray)}
+.rt-paper .maintenance:has(a){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 16px;padding:13px 0}
+.rt-paper .maintenance a{color:var(--ink);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.rt-paper .employer{display:grid;grid-template-columns:76px 1fr;align-items:center;align-self:start;gap:14px}
+.rt-paper .company-logo{justify-self:center;width:auto;height:48px;max-width:100%;object-fit:contain;border-radius:12px}
+.rt-paper .company-logo.wordmark{width:100%;height:36px;padding:4px 0;border-radius:6px}
+@media(prefers-color-scheme:dark){
+ .rt-paper .company-logo.wordmark{background:white;padding:5px}
+}
 .rt-paper .text-entry{display:grid;grid-template-columns:34% 1fr;gap:3%;padding:clamp(18px,2.7cqw,32px) 0;border-bottom:1px solid var(--rule)}
 .rt-paper .text-entry h3{font-size:23px;font-weight:500;letter-spacing:-.04em}
 .rt-paper .text-entry small,.rt-paper .copy small{display:block;color:var(--gray);font-size:14px;margin-top:4px}
+.rt-paper .employer small{margin-top:0}
+@container(min-width:561px) and (max-width:745px){
+ .rt-paper .text-entry:has(.employer){grid-template-columns:210px 1fr}
+}
 .rt-paper .text-entry p,.rt-paper .copy p{line-height:1.55;text-wrap:pretty;max-width:60ch}
 .rt-paper article a{margin:4px 22px 0 0;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 .rt-paper .source-entry>div{min-width:0;overflow-wrap:anywhere}
@@ -63,7 +78,10 @@
 .rt-paper .source-example :is(pre,code){font:13px/1.55 ui-monospace,Menlo,monospace;letter-spacing:0;background:none;color:inherit;padding:0}
 .rt-paper .back,.rt-paper .to-letter{margin:22px 25px 22px 0;color:var(--gray);font-size:15px}
 .rt-paper .copy{max-width:650px;font-size:clamp(16px,1.9cqw,19px)}
-.rt-paper .copy h2{font-size:clamp(37px,6.7cqw,68px);letter-spacing:-.045em;margin:0 0 20px;overflow-wrap:anywhere}
+.rt-paper .case-title{display:flex;align-items:center;margin-bottom:20px}
+.rt-paper .case-title .p-app-icon{width:clamp(46px,8.4cqw,80px)}
+.rt-paper .case-title .mark{padding:.62em}
+.rt-paper .copy h2{font-size:min(9.8cqw,clamp(37px,6.7cqw,68px));letter-spacing:-.045em;overflow-wrap:anywhere}
 .rt-paper .copy h3{font-weight:600;margin:22px 0 5px}
 .rt-paper .copy small{margin:20px 0 5px}
 .rt-paper[data-layout=Letter] .sheet{max-width:850px;padding-inline:min(8cqw,75px)}
@@ -95,17 +113,18 @@
  .rt-paper .p-heading,.rt-paper[data-layout=Showcase] .p-heading{align-items:flex-start;flex-direction:column;gap:9px;margin:24px 0}
  .rt-paper .job{font-size:14px;padding:0}
  .rt-paper nav,.rt-paper[data-layout=Letter] nav{gap:0;justify-content:space-between}
- .rt-paper nav button{font-size:clamp(12px,3.65cqw,15px);letter-spacing:-.027em}
+ .rt-paper nav button{font-size:clamp(12px,3.1cqw,15px);letter-spacing:-.027em}
  .rt-paper .source-name{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;margin-bottom:17px}
  .rt-paper .source-name small{margin:0}
  .rt-paper .source-name a{grid-area:1/2/3/3;margin:0;font-size:13px}
  .rt-paper .source-example{padding:12px}
  .rt-paper .source-example :is(pre,code){font-size:12px}
  .rt-paper[data-layout=Letter] nav button{font-size:clamp(12px,3.5cqw,15px)}
- .rt-paper button.project{grid-template-columns:11% 1fr 25px;min-height:67px;line-height:1.35;padding:9px 0}
- .rt-paper .row-num{grid-row:1/3}
- .rt-paper .arrow{grid-column:3;grid-row:1/3}
- .rt-paper .tagline{grid-column:2;font-size:13px;align-self:start}
+ .rt-paper button.project{grid-template-columns:9% auto 1fr 24px;min-height:67px;line-height:1.35;padding:9px 0}
+ .rt-paper .row-num,.rt-paper .project .p-app-icon{grid-row:1/3}
+ .rt-paper .project .p-app-icon{width:40px}
+ .rt-paper .arrow{grid-column:4;grid-row:1/3}
+ .rt-paper .tagline{grid-column:3;font-size:13px;align-self:start}
  .rt-paper .project strong{align-self:end}
  .rt-paper .text-entry{display:block}
  .rt-paper .text-entry p{margin-top:8px}
@@ -115,6 +134,10 @@
  .rt-paper .excerpt h3{font-size:clamp(34px,9cqw,45px)}
  .rt-paper .excerpt .read{margin-top:8px}
  .rt-paper .excerpt p{max-width:100%}
+}
+@container(max-width:365px){
+ .rt-paper nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:start}
+ .rt-paper nav button{font-size:14px}
 }
 @media(pointer:coarse){.rt-paper :is(.letter,.intro) button:before{content:"";position:absolute;inset:50% 0 auto;height:44px;transform:translateY(-50%)}}
 @media(prefers-reduced-motion:no-preference){

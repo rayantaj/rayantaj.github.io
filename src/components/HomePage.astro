@@ -6,7 +6,6 @@ import {
   apps,
   appsByRelease,
   caseStudy,
-  challengeSlots,
   copy,
   developerUrl,
   education,
@@ -97,26 +96,17 @@ const accents = ["#ff7a2f", "#5b93d6", "#f0926a", "#ffc53d", "#ff4d1c"];
   <section class="section" id="work">
     <div class="wrap">
       <div class="board reveal">
-        <div class="board-copy">
-          <p class="kicker">{t.boardKicker}</p>
-          <h2 id="board-title">{t.boardTitle}</h2>
-          <p>{t.boardLead}</p>
-        </div>
+        <header class="board-copy">
+          <p class="kicker">{t.workKicker}</p>
+          <h2 id="board-title">{t.workTitle}</h2>
+          <p>{t.workIntro}</p>
+        </header>
         <ol class="slots" aria-labelledby="board-title">
           {
-            Array.from({ length: challengeSlots }, (_, i) => {
-              const app = shipped[i];
-              if (!app) {
-                return (
-                  <li class="slot slot-open" style={`--i:${i}`}>
-                    <span class="plus" aria-hidden="true">+</span>
-                    <span class="visually-hidden">{t.slotOpen}</span>
-                  </li>
-                );
-              }
+            shipped.map((app, i) => {
               const label = `${app.name}. ${t.slotLive}. ${when.format(new Date(`${app.released}T00:00:00Z`))}`;
               return (
-                <li class="slot slot-live" style={`--i:${i}; --accent:${app.accent}`}>
+                <li class="slot" style={`--i:${i}; --accent:${app.accent}`}>
                   <a href={`#app-${app.id}`} aria-label={label}>
                     <img src={app.icon} alt="" width="192" height="192" />
                     <span class="slot-name" dir="auto">{app.name}</span>
@@ -127,12 +117,6 @@ const accents = ["#ff7a2f", "#5b93d6", "#f0926a", "#ffc53d", "#ff4d1c"];
           }
         </ol>
       </div>
-
-      <header class="section-head reveal">
-        <p class="kicker">{t.workKicker}</p>
-        <h2>{t.workTitle}</h2>
-        <p>{t.workIntro}</p>
-      </header>
 
       <article class="case reveal" id={`app-${featured.id}`} style={`--accent:${featured.accent}`}>
         <div class="case-copy">
@@ -145,7 +129,6 @@ const accents = ["#ff7a2f", "#5b93d6", "#f0926a", "#ffc53d", "#ff4d1c"];
               <p class="sub">{featured.subtitle[locale]}</p>
             </div>
           </div>
-          <p class="challenge">{story.challenge}</p>
           <p>{story.lead}</p>
           <p class="meta">
             {featured.genre[locale]} · {featured.year} · {featured.languages[locale]}

@@ -28,11 +28,11 @@ export function buildPortfolio(){
  }
  assert(['snacks','pantry','drinks'].every(k=>Array.isArray(catalog.groceries[k])),'Include snacks, pantry and drinks');
  assert(apps.every(a=>/^[\w-]+$/.test(a.id)&&a.icon&&a.image&&a.story&&a.vision),'Check app IDs, icons, images, stories and visions');
- assert(apps.length===6&&experience.length===3,'Keep 6 app and 3 experience slots');
- assert(new Set(apps.map(a=>a.id)).size===6,'App IDs must be unique');
+ assert(apps.length<=6&&Array.isArray(experience)&&experience.length<=3,'Use up to 6 apps and 3 experiences');
+ assert(new Set(apps.map(a=>a.id)).size===apps.length,'App IDs must be unique');
  for(const key of ['web','source','mag','lab','about','deals']){
   const s=sections[key],max=key==='about'?1:3;
-  assert(s.name&&s.sign&&s.items.length>0&&s.items.length<=max,key+' expects 1 to '+max+' items')
+  assert(s.name&&s.sign&&Array.isArray(s.items)&&s.items.length<=max,key+' expects 0 to '+max+' items')
  }
  for(const row of [...apps,...experience,cashier,...Object.values(sections).flatMap(x=>x.items)]){
   assert(row.title&&row.summary&&row.tag&&/^#[0-9a-f]{6}$/i.test(row.color),'Check title, summary, tag or color on '+row.title);
@@ -44,10 +44,13 @@ export function buildPortfolio(){
   for(const item of sections[key].items){
    assert(item.mark&&typeof item.mark==='string','Add a short package mark to '+item.title);
    if(key==='source'||key==='web')assert(item.url,'Add a destination URL to '+item.title);
+   if(item.repository)assert(new URL(item.repository).origin==='https://github.com','Check GitHub URL for '+item.title);
   }
  }
  const shots=apps.map(a=>image(a.image));
- const common='const catalog='+json(catalog)+',shots='+json(shots)+',icons='+json(apps.map(a=>image(a.icon)))+';\n'+
+ const logos=Object.fromEntries(experience.filter(job=>job.logo).map(({logo})=>[logo,image(logo)]));
+ const logoData='const companyLogos='+json(logos)+';\n';
+ const common=logoData+'const catalog='+json(catalog)+',shots='+json(shots)+',icons='+json(apps.map(a=>image(a.icon)))+';\n'+
   'const profiles=Object.fromEntries(catalog.apps.map((a,i)=>[a.id,{...a,icon:icons[i]}]));\n';
  const source=['world.js','goods.js','street.js','departments.js','cats.js','play.js'].map(read).join('\n')
   .replace('/* AISLES */',()=>read('stock.js'))
@@ -60,12 +63,13 @@ export function buildPortfolio(){
  const shop=template.slice(0,template.indexOf('<script>')).replace('<div class="topline">',m=>m+homeButton);
  assert(shop.includes(homeButton),'Missing home button');
  assert(cashier.role&&cashier.location,'Add a job title and location');
- const style=read('formal.css'),formal=read('formal.js');
+ const style=read('formal.css');
+ const formal=read('formal.js');
  const launch=read('home.js').replace('/* DATA */',()=>common).replace('/* FORMAL */',()=>formal)
   .replace('/* THREE_BUNDLE */',()=>lib).replace('/* PLAY_SCRIPT */',()=>source);
  new Script(launch, {filename:'portfolio.js'});
  const home=read('home-template.in').replace('/* FORMAL_STYLE */',()=>style).replace('<!-- STORE -->',()=>shop).replace('/* LAUNCH */',()=>launch);
 
  assert(!/<\/script/i.test(launch), 'Unexpected script closing tag in the bundle');
- return {html:home, catalog, lib, common, source};
+ return {html:home, catalog, lib, common, formal, source};
 }

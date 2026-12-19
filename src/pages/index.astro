@@ -4,7 +4,7 @@ import { buildPortfolio } from '../../portfolio/build.mjs';
 const { html, catalog } = buildPortfolio();
 const { title: name, role, location, info: email } = catalog.cashier;
 const title = name + ' · ' + role;
-const description = 'Explore ' + name + '’s apps, websites, open source projects and experience in a classic portfolio or a walkable 3D baqala.';
+const description = 'Explore ' + name + '’s apps, websites, open source projects, experience and writing in a classic portfolio or a walkable 3D baqala.';
 const url = new URL('/', Astro.site);
 const og = new URL('/og.png', url);
 const profile = {
@@ -70,10 +70,11 @@ const profile = {
     <noscript>
       <h1>{name}</h1>
       <p>{role} · {location}</p>
-      <p>{catalog.sections.about.items[0].summary}</p>
+      <p>{catalog.sections.about.items[0]?.summary ?? 'About me — Under maintenance'}</p>
       <a href={'mailto:' + email}>Email me</a>
       <a href={profile.sameAs[0]}>GitHub</a>
-      <ul>{catalog.apps.map(app => <li>{app.store ? <a href={app.store}>{app.title}</a> : app.title} — {app.tag}</li>)}</ul>
+      <a href={profile.sameAs[2]}>Writings on Substack</a>
+      {catalog.apps.length ? <ul>{catalog.apps.map(app => <li>{app.store ? <a href={app.store}>{app.title}</a> : app.title} — {app.tag}</li>)}</ul> : <p>Apps — Under maintenance</p>}
     </noscript>
     <Fragment set:html={html} />
   </body>

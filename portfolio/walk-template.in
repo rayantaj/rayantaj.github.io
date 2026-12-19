@@ -36,7 +36,7 @@
         <h2>Take a look around</h2>
         <p>Tap the floor to walk. Drag to look around. You can also use WASD to walk and the arrows to turn.</p>
         <p>Choose All aisles to jump to a section or meet the cats. Open either fridge and pick a drink.</p>
-        <p>Pick a can for experience, pull a lever for experiments or tap the icons above the cashier to get in touch.</p>
+        <p>Pick a can for experience or tap the icons above the cashier to get in touch. An “Under maintenance” sign means the shelf is empty for now.</p>
         <p>Tap the car to face the street. Try the door and watch the sign.</p>
         <button data-action="help">Back to the shop</button>
       </div>
@@ -45,7 +45,7 @@
       <div class="itemspace"></div>
       <img class="appshot" alt="" hidden>
       <button class="round putback" aria-label="Put back" data-action="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-      <button class="peek" data-action="peek" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4"/></svg><span>View app</span></button>
+      <button class="peek" data-action="peek" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>View app</span></button>
       <div class="paper note">
         <div class="shopname">Rayan’s Baqala</div>
         <div class="ticket-head" hidden><span class="ticket-brand">Rayan’s Baqala</span><span class="item-no"></span></div>
@@ -105,6 +105,7 @@
 }
 #rayan-market .contextbar .round:has(span:not([hidden])){width:auto;font-size:15px;padding:0 14px}
 #rayan-market .use {background:var(--gold);color:var(--sea);padding:0 20px;height:46px;font-size:15px}
+#rayan-market .use:disabled {background:var(--vanilla);box-shadow:none;cursor:default;opacity:1}
 #rayan-market button:hover {background-color:#ffe18a;color:var(--sea)}
 #rayan-market button:active{translate:0 2px}
 #rayan-market button:focus-visible {outline:3px solid #ffac56;outline-offset:1px}

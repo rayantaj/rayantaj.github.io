@@ -42,8 +42,6 @@ export interface AppEntry {
   shots: Shot[];
 }
 
-export const challengeSlots = 12;
-
 /**
  * App names, subtitles, summaries, icons, and screenshots come from the
  * public Saudi App Store listings (pages + iTunes Lookup), fetched Dec 2026.
@@ -252,8 +250,7 @@ export function appsByRelease() {
 export const caseStudy = {
   en: {
     kicker: "The full story",
-    challenge: "Indie release, part of a personal 12 Apps in 12 Months challenge.",
-    lead: "A real-time collaborative shopping list for families and roommates. I designed and shipped it in SwiftUI, with instant sync.",
+    lead: "“I’m at the baqala. What do we need?” I built Run4Milk so everyone at home could add to one list and whoever stopped by the shop would know what to pick up.",
     built: "What I shipped",
     points: [
       "Shared lists on Firebase Auth, Firestore real-time listeners, Cloud Functions, and push notifications.",
@@ -264,8 +261,7 @@ export const caseStudy = {
   },
   ar: {
     kicker: "القصة كاملة",
-    challenge: "إصدار مستقل، ضمن تحدي شخصي: 12 تطبيقًا في 12 شهرًا.",
-    lead: "قائمة تسوق تعاونية في الوقت الفعلي للعائلات وزملاء السكن. صممتها وشحنتها بـ SwiftUI مع مزامنة فورية.",
+    lead: "«أنا في البقالة، وش ناقصنا؟» طوّرت Run4Milk عشان كل واحد في البيت يضيف اللي يحتاجه لنفس القائمة، واللي يمرّ على البقالة يعرف وش يشتري.",
     built: "ما الذي شحنته",
     points: [
       "قوائم مشتركة على Firebase Auth ومستمعي Firestore اللحظيين وCloud Functions والإشعارات.",
@@ -468,16 +464,10 @@ export const copy = {
       { org: "STC Bank", note: "SAMA-regulated digital bank" },
       { org: "Tabby", note: "Pay-in-4 and cards across the GCC" },
     ],
-    boardKicker: "The challenge",
-    boardTitle: "12 apps in 12 months",
-    boardLead:
-      "A personal challenge, out in public. Five are live on the App Store — tap an icon and say hello.",
     slotLive: "Live on the App Store",
-    slotOpen: "Open slot in the challenge",
     workKicker: "01 — Work",
-    workTitle: "Selected apps",
-    workIntro:
-      "Indie apps, under my own name, sitting on the App Store. Run4Milk gets the long version — it's part of that 12-month challenge.",
+    workTitle: "My apps",
+    workIntro: "These are the apps I’ve published on the App Store. Pick an icon to explore one.",
     shotsLabel: "App Store screenshots",
     store: "App Store",
     storeAll: "All apps by Rayan Taj on the App Store",
@@ -533,15 +523,10 @@ export const copy = {
       { org: "بنك STC", note: "بنك رقمي خاضع لرقابة ساما" },
       { org: "تابي", note: "التقسيط والبطاقات في الخليج" },
     ],
-    boardKicker: "التحدي",
-    boardTitle: "12 تطبيقًا في 12 شهرًا",
-    boardLead: "تحدي شخصي، على الملأ. خمسة تطبيقات حيّة على المتجر — اضغط الأيقونة وشوفها.",
     slotLive: "منشور على متجر التطبيقات",
-    slotOpen: "خانة مفتوحة في التحدي",
     workKicker: "٠١ — الأعمال",
-    workTitle: "أعمال مختارة",
-    workIntro:
-      "تطبيقات مستقلة باسمي، على متجر التطبيقات. Run4Milk له القصة الطويلة — وهو جزء من تحدي الاثني عشر شهرًا.",
+    workTitle: "تطبيقاتي",
+    workIntro: "هذي التطبيقات اللي طوّرتها ونشرتها على متجر التطبيقات. اضغط على أيقونة التطبيق عشان تعرف أكثر عنه.",
     shotsLabel: "لقطات من متجر التطبيقات",
     store: "App Store",
     storeAll: "كل تطبيقات ريان تاج على متجر التطبيقات",

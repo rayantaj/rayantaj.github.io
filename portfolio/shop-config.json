@@ -3,91 +3,94 @@
     {
       "title": "Run4Milk",
       "tag": "Shared grocery list",
-      "summary": "Add items by voice or turn a recipe into a shopping list. Everyone in the house sees what’s left to buy as you shop.",
+      "summary": "One grocery list for everyone at home. Add items by voice or from a recipe. AI groups them by category, and the list updates for everyone as you shop.",
       "info": "SwiftUI · Firebase · WidgetKit",
       "color": "#fc6a19",
       "ink": "#fff2cd",
       "id": "run4milk",
       "store": "https://apps.apple.com/sa/app/run4milk/id6757766195",
-      "story": "You’ve just paid for the milk when your phone buzzes. “I got the milk.” During my 12 apps in 12 months challenge, I built a way to catch that second carton before checkout.",
-      "vision": "Let anyone take over the shopping halfway through, without a single catch-up text.",
+      "story": "“I’m at the baqala. What do we need?” I built Run4Milk so everyone at home could add to one list and whoever stopped by the shop would know what to pick up.",
+      "vision": "Whoever pours the last glass of milk adds it to the list. Whoever passes the baqala on the way home picks it up.",
       "image": "run4milk.webp",
       "icon": "run4milk-icon.webp"
     },
     {
       "title": "The Nook",
       "tag": "Private journal",
-      "summary": "Write about your day, record a thought or add a photo. Entries stay on your iPhone, protected by Face ID.",
-      "info": "Face ID · Arabic and English",
+      "summary": "Keep a private journal on your iPhone. Write, add photos and videos, or record a voice note. Log your mood to see how it changes over time.",
+      "info": "On-device storage · Face ID or passcode",
       "color": "#195b4c",
       "ink": "#ffe197",
       "id": "the-nook",
       "store": "https://apps.apple.com/sa/app/the-nook-journal/id6759346449",
-      "story": "A photo can tell you where you were. A five-second recording can bring back the way someone laughed. That’s why a voice note belongs beside the words on the page.",
-      "vision": "Make it easy to keep a memory even on days when writing feels like too much.",
+      "story": "A birthday photo shows who was there. A few seconds of audio bring back the way everyone sang the last line out of tune. In The Nook, you can keep both beside the words you wrote that night.",
+      "vision": "A journal should feel as private as a notebook. Your entries stay on your device, and you can export them with all your photos, videos, and recordings.",
       "image": "the-nook.webp",
       "icon": "the-nook-icon.webp"
     },
     {
       "title": "PennyTheWise",
       "tag": "Impulse spending",
-      "summary": "See what a purchase costs in hours of work. Save it for 24, 48 or 72 hours, then decide whether you still want it.",
+      "summary": "Before you buy, drop the item in the Thinky Jar for 24, 48, or 72 hours. Enter your salary to see how many hours of work it costs.",
       "info": "Offline · iPhone",
       "color": "#f68c87",
       "ink": "#6c2524",
       "id": "pennythewise",
       "store": "https://apps.apple.com/sa/app/pennythewise/id6763113265",
-      "story": "“Only one left.” “Offer ends tonight.” Everything on a checkout screen says hurry. I wanted to give one question a little more time. Would I still want this tomorrow?",
-      "vision": "Give people a chance to choose what’s worth their time before they spend their money.",
+      "story": "A pair of headphones is on sale for three more hours. The store has a timer. Why shouldn’t you? When yours runs out, PennyTheWise asks, “Do you still want them?”",
+      "vision": "Buying the headphones after thinking it over counts as a win, too. The point is to give yourself time to choose.",
       "image": "pennythewise.webp",
       "icon": "pennythewise-icon.webp"
     },
     {
       "title": "Planner",
-      "tag": "Student organizer",
-      "summary": "Plan your classes and assignments on one calendar, set reminders and calculate your GPA in Arabic or English.",
+      "tag": "Tasks and schedules",
+      "summary": "Group tasks by course or project, set appointment reminders, and keep your class schedule, favorite links, and GPA calculator in one place.",
       "info": "SwiftUI · Arabic and English",
       "color": "#4673cc",
       "ink": "#fff8d8",
       "id": "planner",
       "store": "https://apps.apple.com/sa/app/%D8%A8%D9%84%D8%A7%D9%86%D8%B1-planner/id6452393221",
-      "story": "Your timetable is in Photos, the assignment is in Notes, and the new deadline is buried in a group chat. Checking what’s due before class shouldn’t take three apps.",
-      "vision": "Give students one place to answer both “What’s next?” and “How am I doing this semester?”",
+      "story": "It’s 8:55. Your lecture starts at nine. The timetable is a screenshot, the lecture link is buried in a chat, and the assignment deadline is in another app. That’s a lot of searching before class.",
+      "vision": "Give students one place to plan the next five minutes and the rest of the semester.",
       "image": "planner.webp",
       "icon": "planner-icon.webp"
     },
     {
       "title": "just for meee",
       "tag": "Personal wishlist",
-      "summary": "Send a link from another app to your wishlist. Save the photo and details in a space for gifts, trips or anything else you’re dreaming about.",
+      "summary": "Tap Share to save a link from another app. Your wishlist fills in the title and image, and you can sort your finds into spaces for gifts, books, or trips.",
       "info": "Share Sheet · On-device storage",
       "color": "#e24d57",
       "ink": "#fff6cd",
       "id": "just-for-meee",
       "store": "https://apps.apple.com/sa/app/just-for-meee/id6760918634",
-      "story": "That perfect birthday gift is sitting between a parking receipt and a screenshot of the weather. Good luck finding it in three months. I wanted saving an idea to be as easy as taking that screenshot.",
-      "vision": "Help you rediscover a good idea when you finally have a reason to use it.",
+      "story": "In March, Sara sends you a link to a book she’d love. Her birthday is in October. By then, searching your chat for “book” could take a while. A space called “Gifts for Sara” takes you straight to it.",
+      "vision": "A wishlist should be fun to look back on, too. Mark a wish complete and it gets a burst of confetti and a spot in your archive.",
       "image": "just-for-meee.webp",
       "icon": "just-for-meee-icon.webp"
     },
     {
       "title": "AgentHQ",
-      "tag": "Personal developer tool",
-      "summary": "I use AgentHQ to turn a brief into tasks for coding agents, follow their progress and review the results of automated checks.",
-      "info": "TypeScript · React · SQLite · Demo data",
+      "tag": "Mac Studio · AI coding agents",
+      "summary": "I run AgentHQ on my Mac Studio to coordinate Claude and Codex across my projects. I approve a brief, then follow each task through coding, testing, and review.",
+      "info": "TypeScript · Node.js · React · SQLite",
       "color": "#162c3c",
       "ink": "#a1f7a4",
       "id": "agenthq",
       "store": null,
-      "story": "An agent could finish a task while I was working on another project. Coming back meant piecing together what changed, which checks ran and where I still had a decision to make. I built AgentHQ to keep that history together.",
-      "vision": "Let me step away from a project and come back to the decisions that need me.",
+      "story": "Every time I switched projects, I had to dig through chats to figure out what an agent had finished. I built a task board with a “Needs you” column so I can see which decisions are waiting on me.",
+      "vision": "I want to come back to a task a week later and see what changed, which checks passed, and where to pick up.",
       "image": "agenthq.webp",
-      "icon": "agenthq-icon.svg"
+      "icon": "agenthq-icon.svg",
+      "desktop": true,
+      "previewNote": "Preview uses sample tasks."
     }
   ],
   "experience": [
     {
       "title": "Tawakkalna",
+      "logo": "tawakkalna.svg",
       "tag": "iOS · Public services",
       "summary": "I build the platform that lets Saudi government services run inside Tawakkalna. Multiple services share one home on a user’s phone.",
       "info": "Platform engineering · iOS",
@@ -96,6 +99,7 @@
     },
     {
       "title": "Tabby",
+      "logo": "tabby.svg",
       "tag": "iOS · Payments",
       "summary": "I worked on Pay in 4 and Cards for customers across the GCC. These are the parts of the app people use to split a purchase or pay with a card.",
       "info": "Payments · Cards · GCC",
@@ -104,6 +108,8 @@
     },
     {
       "title": "STC Bank",
+      "logo": "stc-bank.svg",
+      "wordmark": true,
       "tag": "iOS · Banking",
       "summary": "I worked on transfers and SADAD payments, helped refresh the app and built shared components for the iOS team.",
       "info": "Mobile banking · Component library",
@@ -113,11 +119,11 @@
   ],
   "cashier": {
     "title": "Rayan Taj",
-    "role": "Senior iOS Engineer",
+    "role": "Software Engineer",
     "location": "Riyadh, Saudi Arabia",
-    "intro": "I work on the iOS platform at [Tawakkalna]. I built [Run4Milk] so whoever’s at the baqala knows what we need at home.",
+    "intro": "I build iOS apps full-time and publish my own as an indie developer. You can explore them in the [Apps] section. Lately, I’ve been looking into AI coding agents and the harnesses that let them use tools, run tests, and check their work.",
     "tag": "Contact the shopkeeper",
-    "summary": "I’m a senior iOS engineer in Riyadh. I make everyday apps and build tools for the people who make them. Have something in mind?",
+    "summary": "Working on an iOS app or curious about something you found on these shelves? Send me a note.",
     "info": "rayantaj2016@gmail.com",
     "color": "#c34226",
     "ink": "#fff2cc"
@@ -252,135 +258,32 @@
       "sign": "WEB FRIDGE",
       "items": [
         {
-          "title": "Wein?",
-          "tag": "Daily geography game",
-          "summary": "Six tries to find a Saudi city. Each guess gives you a distance and a compass arrow to help you find today’s city.",
-          "info": "Arabic & English · Daily puzzle",
-          "color": "#00836b",
-          "mark": "↗",
-          "url": "https://rayantaj.github.io/wein/"
-        },
-        {
-          "title": "Sheetdeck",
-          "tag": "Spreadsheets to slides",
-          "summary": "Drop in a spreadsheet and turn the interesting numbers into slides. Edit the headlines, present in the browser, then export a PDF or PNG.",
-          "info": "CSV & Excel · Runs locally",
-          "color": "#4a53ad",
-          "mark": "▥",
-          "url": "https://rayantaj.github.io/sheetdeck/"
-        },
-        {
-          "title": "Darsi",
-          "tag": "Study companion",
-          "summary": "Review a Grade 12 maths lesson in Arabic, practice with flashcards, then see what stuck in a ten-question quiz.",
-          "info": "Arabic first · Spaced repetition",
-          "color": "#c04c24",
-          "mark": "∑",
-          "url": "https://rayantaj.github.io/darsi/"
+          "title": "This portfolio",
+          "tag": "Astro · Three.js",
+          "summary": "You’re on it :) I built a simple index for a quick read and a 3D baqala for anyone who’d rather pick an app out of a fridge. Only one of them has three cats.",
+          "info": "rayantaj.github.io",
+          "color": "#167462",
+          "mark": "RT",
+          "isPortfolio": true,
+          "url": "https://rayantaj.github.io/#portfolio",
+          "repository": "https://github.com/rayantaj/rayantaj.github.io"
         }
       ]
     },
     "source": {
       "name": "Open source",
       "sign": "OPEN SOURCE",
-      "items": [
-        {
-          "title": "Wein?",
-          "tag": "The guessing engine",
-          "summary": "A correct guess wins even on the last turn. Check for a match before checking how many attempts are left.",
-          "info": "TypeScript · src/game/guess.ts",
-          "color": "#07614e",
-          "mark": "↗",
-          "code": "if (guesses.some((g) => g.id === targetId)) return 'won'\nreturn guesses.length >= MAX_GUESSES ? 'lost' : 'playing'",
-          "url": "https://github.com/rayantaj/wein"
-        },
-        {
-          "title": "Sheetdeck",
-          "tag": "Saving a deck",
-          "summary": "A deck file stores both the slides and their source table. Dates are tagged on the way out so the editor can reconstruct them later.",
-          "info": "TypeScript · src/engine/deck.ts",
-          "color": "#643895",
-          "mark": "{ }",
-          "code": "this[k] instanceof Date\n  ? { $date: this[k].toISOString() }\n  : v",
-          "url": "https://github.com/rayantaj/sheetdeck"
-        },
-        {
-          "title": "Darsi",
-          "tag": "Tracking quiz scores",
-          "summary": "A learner can repeat a quiz without losing their best score. Update just that lesson’s record and preserve the others.",
-          "info": "TypeScript · src/progress/store.ts",
-          "color": "#ba381d",
-          "mark": "</>",
-          "code": "Math.max(score, p.quiz?.[id] ?? 0)",
-          "url": "https://github.com/rayantaj/darsi"
-        }
-      ]
+      "items": []
     },
     "mag": {
       "name": "Substack",
       "sign": "SUBSTACK",
-      "items": [
-        {
-          "title": "The tiny app",
-          "tag": "RayTechLab · Issue 01",
-          "summary": "How much can you remove from a grocery app? Start at the shelf with a shopper who has one hand free. The most useful screen might just be the next thing they need.",
-          "info": "From the magazine rack",
-          "mark": "01",
-          "color": "#e54e21",
-          "demo": true
-        },
-        {
-          "title": "Right to left",
-          "tag": "RayTechLab · Issue 02",
-          "summary": "An arrow can point to the next screen or to a real place. Try mirroring the first one and leaving the compass alone. Then test both with a language switch.",
-          "info": "From the magazine rack",
-          "mark": "02",
-          "color": "#105b62",
-          "demo": true
-        },
-        {
-          "title": "One more try",
-          "tag": "RayTechLab · Issue 03",
-          "summary": "A daily puzzle needs a reason to return. What happens when friends can share the shape of a near miss without revealing the answer?",
-          "info": "From the magazine rack",
-          "mark": "03",
-          "color": "#443496",
-          "demo": true
-        }
-      ]
+      "items": []
     },
     "lab": {
       "name": "Experiments",
       "sign": "EXPERIMENTS",
-      "items": [
-        {
-          "title": "Receipt radio",
-          "tag": "Cherry · Audio concept",
-          "summary": "Scan a receipt and hear a short beat. Prices set the pitch, quantities set the rhythm, and a repeated item becomes the chorus.",
-          "info": "Prototype idea · Audio",
-          "color": "#d32e38",
-          "mark": "♫",
-          "demo": true
-        },
-        {
-          "title": "Pocket city",
-          "tag": "Blueberry · AR concept",
-          "summary": "Place a tiny model of a city on your desk. Move your phone around it to find a hidden landmark from street level.",
-          "info": "Prototype idea · Augmented reality",
-          "color": "#2962bd",
-          "mark": "AR",
-          "demo": true
-        },
-        {
-          "title": "One thumb",
-          "tag": "Lime · Interface study",
-          "summary": "Try to plan an entire afternoon with one thumb, without reaching for the top of the phone. Which controls deserve the bottom edge?",
-          "info": "Prototype idea · Mobile design",
-          "color": "#328038",
-          "mark": "☝",
-          "demo": true
-        }
-      ]
+      "items": []
     },
     "about": {
       "name": "About me",
@@ -389,8 +292,8 @@
         {
           "title": "Rayan Taj",
           "tag": "Employee of the month",
-          "summary": "I’m a senior iOS engineer in Riyadh. I’ve worked on public services, banking and payments. My own apps often start with small everyday moments, like two people buying the same carton of milk.",
-          "info": "Riyadh, Saudi Arabia · iOS",
+          "summary": "I love cooking, which might explain the grocery store in my portfolio. I also love reading philosophy. I’m especially curious about how we go from a thought to a decision, and from a decision to action. I keep coming back to moral duty, trying to understand what we owe one another in everyday life.",
+          "info": "Software Engineer · Riyadh, Saudi Arabia",
           "mark": "RT",
           "color": "#006546",
           "url": "https://rayantaj.github.io"
@@ -400,38 +303,7 @@
     "deals": {
       "name": "Discount shelf",
       "sign": "CLEARANCE",
-      "items": [
-        {
-          "title": "QueueLess",
-          "tag": "90% off · Shelved",
-          "summary": "The app could predict a quiet time to shop. Keeping the queue data fresh took more work than the shopping trip itself.",
-          "lesson": "Check how the data stays current before polishing the prediction.",
-          "info": "Clearance · 01",
-          "color": "#c22b26",
-          "mark": "−90%",
-          "demo": true
-        },
-        {
-          "title": "Fridge Cam",
-          "tag": "70% off · Shelved",
-          "summary": "A fridge inventory built from photos worked beautifully until the yogurt disappeared behind a saucepan.",
-          "lesson": "Make corrections as quick as taking the photo.",
-          "info": "Clearance · 02",
-          "color": "#176868",
-          "mark": "−70%",
-          "demo": true
-        },
-        {
-          "title": "Plan Planet",
-          "tag": "50% off · Shelved",
-          "summary": "Each completed task grew a little planet. Soon watering the planets became another task on the list.",
-          "lesson": "A reminder should save attention, even when it’s cute.",
-          "info": "Clearance · 03",
-          "color": "#705199",
-          "mark": "−50%",
-          "demo": true
-        }
-      ]
+      "items": []
     }
   }
 }

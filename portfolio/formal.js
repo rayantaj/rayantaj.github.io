@@ -1,14 +1,16 @@
 function mountPortfolio(paper,design,notify,home=false){
  const {cashier,apps,experience,sections,social}=catalog;
+ const substack='https://substack.com/@'+social.substack;
  const networks=[
-  ['GitHub',social.github,'https://github.com/'],
-  ['X',social.x,'https://x.com/'],
-  ['Substack',social.substack,'https://substack.com/@']
+  ['GitHub',social.github,'https://github.com/'+social.github],
+  ['X',social.x,'https://x.com/'+social.x],
+  ['Substack',social.substack,substack]
  ];
  const websites=sections.web.items.filter(s=>!s.demo);
  const repos=sections.source.items.filter(item=>!item.demo);
- const entries={Websites:websites,'Open source':repos,Experience:experience,About:sections.about.items};
- const tabs=['Apps',...Object.keys(entries)];
+ const writings=sections.mag.items.filter(item=>!item.demo);
+ const entries={Apps:apps,Websites:websites,'Open source':repos,Experience:experience,Writings:writings,About:sections.about.items};
+ const tabs=Object.keys(entries);
  const start=design==='Letter'?'Letter':'Apps';
  let state={page:start,project:-1,feature:0};
  paper.dataset.layout=design;
@@ -23,7 +25,7 @@ function mountPortfolio(paper,design,notify,home=false){
   b.addEventListener('click',handler);return b
  }
  function link(parent,caption,url){
-  const a=node(parent,'a','',caption?caption+' ↗':'');a.href=url;
+  const a=node(parent,'a','',caption?caption+(url.startsWith('#')?' →':' ↗'):'');a.href=url;
   if(url.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}
   return a
  }
@@ -46,8 +48,8 @@ function mountPortfolio(paper,design,notify,home=false){
  }
  const contact=node(mast,'div','p-contact');
  contact.setAttribute('role','group');contact.setAttribute('aria-label','Contact links');
- for(const [label,handle,base] of networks){
-  const a=link(contact,'',base+handle);
+ for(const [label,handle,url] of networks){
+  const a=link(contact,'',url);
   a.className='p-social';a.setAttribute('aria-label',label);a.title=label+' · @'+handle;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
@@ -73,21 +75,30 @@ function mountPortfolio(paper,design,notify,home=false){
   node(job,'span','',cashier.location);
   if(design==='Index'&&cashier.intro)intro()
  }
- function intro(){
-  const p=node(body,'p','intro');
+ function intro(parent=body){
+  const p=node(parent,'p','intro');
   for(const part of cashier.intro.split(/(\[[^\]]+\])/)){
    if(!part.startsWith('[')||!part.endsWith(']')){p.append(part);continue}
    const title=part.slice(1,-1),i=apps.findIndex(app=>app.title===title);
    if(i>=0)button(p,title,()=>go('Apps',i));
+   else if(tabs.includes(title))button(p,title,()=>go(title)).setAttribute('aria-label','Explore '+title);
    else if(experience.some(job=>job.title===title))button(p,title,()=>go('Experience'));
    else p.append(title)
   }
+ }
+ function appIcon(parent,i){
+  const img=node(parent,'img','p-app-icon');
+  img.alt='';
+  img.draggable=false;
+  img.classList.toggle('mark',!apps[i].store);
+  img.src=icons[i]
  }
  function appRows(){
   const rows=node(body,'div','rows');
   apps.forEach((app,i)=>{
    const row=button(rows,'',()=>go('Apps',i),'project');
    node(row,'span','row-num',String(i+1).padStart(2,'0'));
+   appIcon(row,i);
    node(row,'strong','',app.title);
    node(row,'span','tagline',app.tag);
    node(row,'span','arrow','→').setAttribute('aria-hidden','true')
@@ -99,6 +110,7 @@ function mountPortfolio(paper,design,notify,home=false){
   if(design==='Letter')button(body,'Back to letter',()=>go('Letter'),'to-letter');
   const grid=node(body,'article','case-study');
   const copy=node(grid,'div','copy'),title=node(copy,'div','case-title');
+  appIcon(title,i);
   node(title,'h2','',a.title);
   node(copy,'p','',a.summary);
   node(copy,'h3','','The story');node(copy,'p','',a.story);
@@ -111,8 +123,8 @@ function mountPortfolio(paper,design,notify,home=false){
   const piece=node(body,'article','text-entry source-entry');
   const name=node(piece,'div','source-name');
   node(name,'h3','',repo.title);
-  const website=websites.find(item=>item.title===repo.title);
-  if(website)node(name,'small','',website.tag);
+  const subtitle=repo.subtitle||websites.find(item=>item.title===repo.title)?.tag;
+  if(subtitle)node(name,'small','',subtitle);
   const github=link(name,'View on GitHub',repo.url);
   github.setAttribute('aria-label','View on GitHub — '+repo.title);
   const words=node(piece,'div');
@@ -129,33 +141,35 @@ function mountPortfolio(paper,design,notify,home=false){
   for(const item of entries[page]){
    if(page==='Open source'){sourceEntry(item);continue}
    const piece=node(body,'article','text-entry');
-   const name=node(piece,'div');
+   let name=node(piece,'div');
+   if(page==='Experience'&&item.logo){
+    name.className='employer';
+    const logo=node(name,'img','company-logo');
+    if(item.wordmark)logo.classList.add('wordmark');
+    logo.alt='';logo.src=companyLogos[item.logo];
+    name=node(name,'div')
+   }
    node(name,'h3','',page==='About'?'About me':item.title);
    if(page!=='About')node(name,'small','',item.tag);
    const words=node(piece,'div');
    node(words,'p','',item.summary);
    if(page==='Websites'){
-    link(words,'Visit site',item.url);
-    const repo=repos.find(s=>s.title===item.title);
-    if(repo)link(words,'GitHub',repo.url)
+    if(item.isPortfolio)link(words,'Explore the Baqala',home?'#baqala':new URL('#baqala',item.url).href);
+    else link(words,'Visit site',item.url);
+    const repo=item.repository||repos.find(s=>s.title===item.title)?.url;
+    if(repo)link(words,'GitHub',repo)
+   }else if(page==='Writings'){
+    const read=link(words,item.url?'Read on Substack':'Visit Substack',item.url||substack);
+    if(item.url)read.setAttribute('aria-label','Read on Substack — '+item.title)
    }else if(page==='About'){
-    for(const [label,handle,base] of networks)link(words,label,base+handle)
+    for(const [label,,url] of networks)link(words,label,url)
    }
   }
  }
  function letter(){
   const note=node(body,'article','letter');
   node(note,'h2','','Hi, I’m '+cashier.title+'.');
-  let p=node(note,'p');
-  p.append('I’m a senior iOS engineer in Riyadh. At ');
-  button(p,experience[0].title,()=>go('Experience'));
-  p.append(', I build the platform that brings Saudi government services together in one app.');
-  p=node(note,'p');
-  p.append('Before that, I worked on payments at '+experience[1].title+' and bank transfers at '+experience[2].title+'.');
-  p=node(note,'p');
-  p.append('I built ');
-  button(p,apps[0].title,()=>go('Apps',0));
-  p.append(' around a question we ask at home. “I’m at the baqala. What do we need?”');
+  if(cashier.intro)intro(note);
   node(note,'div','sign-off',cashier.title.split(' ')[0]);
   nav(body)
  }
@@ -187,7 +201,7 @@ function mountPortfolio(paper,design,notify,home=false){
    stage.append(svg);
    count.textContent=String(i+1).padStart(2,'0')+'  /  '+String(apps.length).padStart(2,'0')
   };
-  for(const [label,dir] of [['Previous app',-1],['Next app',1]]){
+  if(apps.length>1)for(const [label,dir] of [['Previous app',-1],['Next app',1]]){
    const b=button(control,dir===1?'→':'←',()=>{
     state.feature=(state.feature+dir+apps.length)%apps.length;
     paint();notify(state)
@@ -200,7 +214,10 @@ function mountPortfolio(paper,design,notify,home=false){
   if(state.project>=0)return detail();
   if(state.page==='Letter')return letter();
   heading();nav(body);
-  if(state.page!=='Apps')list();
+  if(!entries[state.page].length){
+   const empty=node(body,'p','maintenance','Under maintenance');
+   if(state.page==='Writings')link(empty,'@'+social.substack+' on Substack',substack)
+  }else if(state.page!=='Apps')list();
   else if(design==='Showcase')showcase();
   else appRows()
  }

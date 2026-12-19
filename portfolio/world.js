@@ -22,12 +22,14 @@ function directoryView(error){
  for(const [name,items] of [['App fridge',apps],['Experience',experience],...Object.values(sections).map(s=>[s.name,s.items]),['Cashier',[cashier]]]){
   const group=add(list,'details','');
   add(group,'summary',name);
+  if(!items.length)add(group,'p','Under maintenance');
   for(const item of items){
    add(group,'h3',(item.demo?'Demo · ':'')+item.title);
    add(group,'strong',item.tag);
    for(const field of ['summary','story','vision','lesson','code','info'])if(item[field])add(group,field==='code'?'pre':'p',item[field]);
    if(item.store)link(group,'App Store ↗',item.store);
-   if(item.url)link(group,'Visit ↗',item.url);
+   if(bridge&&item.isPortfolio)add(group,'a','Open the index →').href='#portfolio';
+   else if(item.url)link(group,'Visit ↗',item.url);
    else if(items===sections.mag.items)link(group,'Substack ↗',issue)
   }
   if(items[0]===cashier){
@@ -44,6 +46,11 @@ el.addEventListener('webglcontextlost',()=>directoryView());
 const {sections}=catalog;
 const itemRow=a=>[a.title,a.tag,a.summary,a.info||'',a.color,a.ink||'#fff9df',a.id];
 const data=[...catalog.apps,...catalog.experience,catalog.cashier].map(itemRow);
+const appCount=catalog.apps.length,cashierId=data.length-1;
+const collections={
+ fridge:catalog.apps.map((_,i)=>i),
+ cans:catalog.experience.map((_,i)=>appCount+i)
+};
 const gl=el.getContext('webgl2',{alpha:false,antialias:true});
 if(!gl){directoryView();return}
 const renderer=new T.WebGLRenderer({canvas:el,context:gl,antialias:true,alpha:false});
@@ -247,7 +254,7 @@ function skyline(p,w,h){
 // Enamel contact buttons mounted on the wall behind the till.
 const contacts=[
  ['GitHub','@'+catalog.social.github,'https://github.com/'+catalog.social.github,'#222d41'],
- ['Email',data[9][3],'mailto:'+data[9][3],'#db4234'],
+ ['Email',catalog.cashier.info,'mailto:'+catalog.cashier.info,'#db4234'],
  ['X','@'+catalog.social.x,'https://x.com/'+catalog.social.x,'#16272d'],
  ['Substack','@'+catalog.social.substack,'https://substack.com/@'+catalog.social.substack,'#f75a1b']
 ];
