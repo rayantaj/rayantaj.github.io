@@ -1,0 +1,437 @@
+{
+  "apps": [
+    {
+      "title": "Run4Milk",
+      "tag": "Shared grocery list",
+      "summary": "Add items by voice or turn a recipe into a shopping list. Everyone in the house sees what’s left to buy as you shop.",
+      "info": "SwiftUI · Firebase · WidgetKit",
+      "color": "#fc6a19",
+      "ink": "#fff2cd",
+      "id": "run4milk",
+      "store": "https://apps.apple.com/sa/app/run4milk/id6757766195",
+      "story": "You’ve just paid for the milk when your phone buzzes. “I got the milk.” During my 12 apps in 12 months challenge, I built a way to catch that second carton before checkout.",
+      "vision": "Let anyone take over the shopping halfway through, without a single catch-up text.",
+      "image": "run4milk.webp",
+      "icon": "run4milk-icon.webp"
+    },
+    {
+      "title": "The Nook",
+      "tag": "Private journal",
+      "summary": "Write about your day, record a thought or add a photo. Entries stay on your iPhone, protected by Face ID.",
+      "info": "Face ID · Arabic and English",
+      "color": "#195b4c",
+      "ink": "#ffe197",
+      "id": "the-nook",
+      "store": "https://apps.apple.com/sa/app/the-nook-journal/id6759346449",
+      "story": "A photo can tell you where you were. A five-second recording can bring back the way someone laughed. That’s why a voice note belongs beside the words on the page.",
+      "vision": "Make it easy to keep a memory even on days when writing feels like too much.",
+      "image": "the-nook.webp",
+      "icon": "the-nook-icon.webp"
+    },
+    {
+      "title": "PennyTheWise",
+      "tag": "Impulse spending",
+      "summary": "See what a purchase costs in hours of work. Save it for 24, 48 or 72 hours, then decide whether you still want it.",
+      "info": "Offline · iPhone",
+      "color": "#f68c87",
+      "ink": "#6c2524",
+      "id": "pennythewise",
+      "store": "https://apps.apple.com/sa/app/pennythewise/id6763113265",
+      "story": "“Only one left.” “Offer ends tonight.” Everything on a checkout screen says hurry. I wanted to give one question a little more time. Would I still want this tomorrow?",
+      "vision": "Give people a chance to choose what’s worth their time before they spend their money.",
+      "image": "pennythewise.webp",
+      "icon": "pennythewise-icon.webp"
+    },
+    {
+      "title": "Planner",
+      "tag": "Student organizer",
+      "summary": "Plan your classes and assignments on one calendar, set reminders and calculate your GPA in Arabic or English.",
+      "info": "SwiftUI · Arabic and English",
+      "color": "#4673cc",
+      "ink": "#fff8d8",
+      "id": "planner",
+      "store": "https://apps.apple.com/sa/app/%D8%A8%D9%84%D8%A7%D9%86%D8%B1-planner/id6452393221",
+      "story": "Your timetable is in Photos, the assignment is in Notes, and the new deadline is buried in a group chat. Checking what’s due before class shouldn’t take three apps.",
+      "vision": "Give students one place to answer both “What’s next?” and “How am I doing this semester?”",
+      "image": "planner.webp",
+      "icon": "planner-icon.webp"
+    },
+    {
+      "title": "just for meee",
+      "tag": "Personal wishlist",
+      "summary": "Send a link from another app to your wishlist. Save the photo and details in a space for gifts, trips or anything else you’re dreaming about.",
+      "info": "Share Sheet · On-device storage",
+      "color": "#e24d57",
+      "ink": "#fff6cd",
+      "id": "just-for-meee",
+      "store": "https://apps.apple.com/sa/app/just-for-meee/id6760918634",
+      "story": "That perfect birthday gift is sitting between a parking receipt and a screenshot of the weather. Good luck finding it in three months. I wanted saving an idea to be as easy as taking that screenshot.",
+      "vision": "Help you rediscover a good idea when you finally have a reason to use it.",
+      "image": "just-for-meee.webp",
+      "icon": "just-for-meee-icon.webp"
+    },
+    {
+      "title": "AgentHQ",
+      "tag": "Personal developer tool",
+      "summary": "I use AgentHQ to turn a brief into tasks for coding agents, follow their progress and review the results of automated checks.",
+      "info": "TypeScript · React · SQLite · Demo data",
+      "color": "#162c3c",
+      "ink": "#a1f7a4",
+      "id": "agenthq",
+      "store": null,
+      "story": "An agent could finish a task while I was working on another project. Coming back meant piecing together what changed, which checks ran and where I still had a decision to make. I built AgentHQ to keep that history together.",
+      "vision": "Let me step away from a project and come back to the decisions that need me.",
+      "image": "agenthq.webp",
+      "icon": "agenthq-icon.svg"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Tawakkalna",
+      "tag": "iOS · Public services",
+      "summary": "I build the platform that lets Saudi government services run inside Tawakkalna. Multiple services share one home on a user’s phone.",
+      "info": "Platform engineering · iOS",
+      "color": "#046454",
+      "ink": "#ffffde"
+    },
+    {
+      "title": "Tabby",
+      "tag": "iOS · Payments",
+      "summary": "I worked on Pay in 4 and Cards for customers across the GCC. These are the parts of the app people use to split a purchase or pay with a card.",
+      "info": "Payments · Cards · GCC",
+      "color": "#59e6b2",
+      "ink": "#172635"
+    },
+    {
+      "title": "STC Bank",
+      "tag": "iOS · Banking",
+      "summary": "I worked on transfers and SADAD payments, helped refresh the app and built shared components for the iOS team.",
+      "info": "Mobile banking · Component library",
+      "color": "#6337b0",
+      "ink": "#ffefe9"
+    }
+  ],
+  "cashier": {
+    "title": "Rayan Taj",
+    "role": "Senior iOS Engineer",
+    "location": "Riyadh, Saudi Arabia",
+    "intro": "I work on the iOS platform at [Tawakkalna]. I built [Run4Milk] so whoever’s at the baqala knows what we need at home.",
+    "tag": "Contact the shopkeeper",
+    "summary": "I’m a senior iOS engineer in Riyadh. I make everyday apps and build tools for the people who make them. Have something in mind?",
+    "info": "rayantaj2016@gmail.com",
+    "color": "#c34226",
+    "ink": "#fff2cc"
+  },
+  "social": {
+    "github": "rayantaj",
+    "x": "RayTechLab",
+    "substack": "raytechlab"
+  },
+  "cats": [
+    {
+      "name": "Winton",
+      "coat": "#d87c38",
+      "patch": "#934420",
+      "bib": "#fff1dc",
+      "eyes": "#9cb742",
+      "collar": "#d53227"
+    },
+    {
+      "name": "Frodo",
+      "coat": "#33333a",
+      "patch": "#202128",
+      "bib": "#fcf7e8",
+      "eyes": "#f0b546",
+      "collar": "#3a99c2"
+    },
+    {
+      "name": "Momo",
+      "coat": "#ead5aa",
+      "patch": "#87533a",
+      "bib": "#fff8e6",
+      "eyes": "#77b7d9",
+      "collar": "#028356"
+    }
+  ],
+  "groceries": {
+    "snacks": [
+      [
+        "soda8",
+        "up2",
+        "fruit3",
+        "suntop4"
+      ],
+      [
+        "ramen2",
+        "ramen5",
+        "cookies4"
+      ],
+      [
+        "oman0",
+        "pepper1",
+        "oman0",
+        "pepper1"
+      ],
+      [
+        "cookies0",
+        "tea2",
+        "coffee2",
+        "cookies0"
+      ],
+      [
+        "oats1",
+        "milk3",
+        "choco3",
+        "juice4"
+      ]
+    ],
+    "pantry": [
+      [
+        "milk3",
+        "pasta0",
+        "sugar0",
+        "pasta0"
+      ],
+      [
+        "tomato3",
+        "ramen5",
+        "ramen2",
+        "tomato3"
+      ],
+      [
+        "cookies0",
+        "tea2",
+        "coffee2",
+        "oats1"
+      ],
+      [
+        "suntop4",
+        "juice4",
+        "fruit3",
+        "choco3",
+        "milk3"
+      ],
+      [
+        "tea2",
+        "coffee2",
+        "rainbow0",
+        "oats1"
+      ]
+    ],
+    "drinks": [
+      [
+        "milk3",
+        "choco3",
+        "milk3"
+      ],
+      [
+        "suntop4",
+        "juice4",
+        "choco3"
+      ],
+      [
+        "up2",
+        "soda8",
+        "fruit3"
+      ],
+      [
+        "juice4",
+        "fruit3",
+        "suntop4"
+      ],
+      [
+        "coffee2",
+        "tea2",
+        "rainbow0"
+      ]
+    ]
+  },
+  "sections": {
+    "web": {
+      "name": "Websites",
+      "sign": "WEB FRIDGE",
+      "items": [
+        {
+          "title": "Wein?",
+          "tag": "Daily geography game",
+          "summary": "Six tries to find a Saudi city. Each guess gives you a distance and a compass arrow to help you find today’s city.",
+          "info": "Arabic & English · Daily puzzle",
+          "color": "#00836b",
+          "mark": "↗",
+          "url": "https://rayantaj.github.io/wein/"
+        },
+        {
+          "title": "Sheetdeck",
+          "tag": "Spreadsheets to slides",
+          "summary": "Drop in a spreadsheet and turn the interesting numbers into slides. Edit the headlines, present in the browser, then export a PDF or PNG.",
+          "info": "CSV & Excel · Runs locally",
+          "color": "#4a53ad",
+          "mark": "▥",
+          "url": "https://rayantaj.github.io/sheetdeck/"
+        },
+        {
+          "title": "Darsi",
+          "tag": "Study companion",
+          "summary": "Review a Grade 12 maths lesson in Arabic, practice with flashcards, then see what stuck in a ten-question quiz.",
+          "info": "Arabic first · Spaced repetition",
+          "color": "#c04c24",
+          "mark": "∑",
+          "url": "https://rayantaj.github.io/darsi/"
+        }
+      ]
+    },
+    "source": {
+      "name": "Open source",
+      "sign": "OPEN SOURCE",
+      "items": [
+        {
+          "title": "Wein?",
+          "tag": "The guessing engine",
+          "summary": "A correct guess wins even on the last turn. Check for a match before checking how many attempts are left.",
+          "info": "TypeScript · src/game/guess.ts",
+          "color": "#07614e",
+          "mark": "↗",
+          "code": "if (guesses.some((g) => g.id === targetId)) return 'won'\nreturn guesses.length >= MAX_GUESSES ? 'lost' : 'playing'",
+          "url": "https://github.com/rayantaj/wein"
+        },
+        {
+          "title": "Sheetdeck",
+          "tag": "Saving a deck",
+          "summary": "A deck file stores both the slides and their source table. Dates are tagged on the way out so the editor can reconstruct them later.",
+          "info": "TypeScript · src/engine/deck.ts",
+          "color": "#643895",
+          "mark": "{ }",
+          "code": "this[k] instanceof Date\n  ? { $date: this[k].toISOString() }\n  : v",
+          "url": "https://github.com/rayantaj/sheetdeck"
+        },
+        {
+          "title": "Darsi",
+          "tag": "Tracking quiz scores",
+          "summary": "A learner can repeat a quiz without losing their best score. Update just that lesson’s record and preserve the others.",
+          "info": "TypeScript · src/progress/store.ts",
+          "color": "#ba381d",
+          "mark": "</>",
+          "code": "Math.max(score, p.quiz?.[id] ?? 0)",
+          "url": "https://github.com/rayantaj/darsi"
+        }
+      ]
+    },
+    "mag": {
+      "name": "Substack",
+      "sign": "SUBSTACK",
+      "items": [
+        {
+          "title": "The tiny app",
+          "tag": "RayTechLab · Issue 01",
+          "summary": "How much can you remove from a grocery app? Start at the shelf with a shopper who has one hand free. The most useful screen might just be the next thing they need.",
+          "info": "From the magazine rack",
+          "mark": "01",
+          "color": "#e54e21",
+          "demo": true
+        },
+        {
+          "title": "Right to left",
+          "tag": "RayTechLab · Issue 02",
+          "summary": "An arrow can point to the next screen or to a real place. Try mirroring the first one and leaving the compass alone. Then test both with a language switch.",
+          "info": "From the magazine rack",
+          "mark": "02",
+          "color": "#105b62",
+          "demo": true
+        },
+        {
+          "title": "One more try",
+          "tag": "RayTechLab · Issue 03",
+          "summary": "A daily puzzle needs a reason to return. What happens when friends can share the shape of a near miss without revealing the answer?",
+          "info": "From the magazine rack",
+          "mark": "03",
+          "color": "#443496",
+          "demo": true
+        }
+      ]
+    },
+    "lab": {
+      "name": "Experiments",
+      "sign": "EXPERIMENTS",
+      "items": [
+        {
+          "title": "Receipt radio",
+          "tag": "Cherry · Audio concept",
+          "summary": "Scan a receipt and hear a short beat. Prices set the pitch, quantities set the rhythm, and a repeated item becomes the chorus.",
+          "info": "Prototype idea · Audio",
+          "color": "#d32e38",
+          "mark": "♫",
+          "demo": true
+        },
+        {
+          "title": "Pocket city",
+          "tag": "Blueberry · AR concept",
+          "summary": "Place a tiny model of a city on your desk. Move your phone around it to find a hidden landmark from street level.",
+          "info": "Prototype idea · Augmented reality",
+          "color": "#2962bd",
+          "mark": "AR",
+          "demo": true
+        },
+        {
+          "title": "One thumb",
+          "tag": "Lime · Interface study",
+          "summary": "Try to plan an entire afternoon with one thumb, without reaching for the top of the phone. Which controls deserve the bottom edge?",
+          "info": "Prototype idea · Mobile design",
+          "color": "#328038",
+          "mark": "☝",
+          "demo": true
+        }
+      ]
+    },
+    "about": {
+      "name": "About me",
+      "sign": "ABOUT ME",
+      "items": [
+        {
+          "title": "Rayan Taj",
+          "tag": "Employee of the month",
+          "summary": "I’m a senior iOS engineer in Riyadh. I’ve worked on public services, banking and payments. My own apps often start with small everyday moments, like two people buying the same carton of milk.",
+          "info": "Riyadh, Saudi Arabia · iOS",
+          "mark": "RT",
+          "color": "#006546",
+          "url": "https://rayantaj.github.io"
+        }
+      ]
+    },
+    "deals": {
+      "name": "Discount shelf",
+      "sign": "CLEARANCE",
+      "items": [
+        {
+          "title": "QueueLess",
+          "tag": "90% off · Shelved",
+          "summary": "The app could predict a quiet time to shop. Keeping the queue data fresh took more work than the shopping trip itself.",
+          "lesson": "Check how the data stays current before polishing the prediction.",
+          "info": "Clearance · 01",
+          "color": "#c22b26",
+          "mark": "−90%",
+          "demo": true
+        },
+        {
+          "title": "Fridge Cam",
+          "tag": "70% off · Shelved",
+          "summary": "A fridge inventory built from photos worked beautifully until the yogurt disappeared behind a saucepan.",
+          "lesson": "Make corrections as quick as taking the photo.",
+          "info": "Clearance · 02",
+          "color": "#176868",
+          "mark": "−70%",
+          "demo": true
+        },
+        {
+          "title": "Plan Planet",
+          "tag": "50% off · Shelved",
+          "summary": "Each completed task grew a little planet. Soon watering the planets became another task on the list.",
+          "lesson": "A reminder should save attention, even when it’s cute.",
+          "info": "Clearance · 03",
+          "color": "#705199",
+          "mark": "−50%",
+          "demo": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+<div id="rayan-home">
+<div class="rt-scene apps" aria-label="Home screen">
+<svg class="rt-waves" viewBox="0 0 900 620" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="rt-a" x2=".5" y2="1"><stop stop-color="#fcd996"/><stop offset=".5" stop-color="#f69989"/><stop offset="1" stop-color="#a35adf"/></linearGradient>
+<linearGradient id="rt-b" x2=".75" y2="1"><stop stop-color="#c3bfff"/><stop offset=".4" stop-color="#866fe5"/><stop offset="1" stop-color="#3236a7"/></linearGradient>
+<linearGradient id="rt-c" x2="1" y2=".62"><stop stop-color="#edb6eb"/><stop offset=".7" stop-color="#9972e0"/><stop offset="1" stop-color="#6841c4"/></linearGradient>
+</defs>
+<path d="M0 560Q354 506 582 361T900 63V620H0" fill="url(#rt-a)"/>
+<path d="M0 182Q212 499 560 477T900 356V620H0" fill="url(#rt-b)"/>
+<path d="M0 407Q135 664 454 563T900 500V620H0" fill="url(#rt-c)"/>
+</svg>
+<div class="rt-title"><h2></h2><p></p></div>
+<div class="rt-dock">
+<button type="button" data-route="portfolio">
+<span class="rt-icon rt-case">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<defs><linearGradient id="rt-file" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#d6f1ff"/></linearGradient></defs>
+<rect x="23" y="27" width="73" height="78" rx="8" fill="#1048c7" transform="rotate(9 60 60)"/>
+<rect x="29" y="22" width="68" height="80" rx="7" fill="#99d7ff" transform="rotate(8 60 60)"/>
+<g transform="rotate(-8 60 60)"><rect x="23" y="18" width="67" height="80" rx="7" fill="url(#rt-file)"/>
+<circle cx="44" cy="40" r="9" fill="#2f81ec"/><path d="M63 36h15m-15 8h10M36 60h42M36 71h42M36 82h22" fill="none" stroke="#78aef6" stroke-linecap="round" stroke-width="5"/></g>
+</svg></span>
+<strong>Portfolio</strong><small>Read my work</small>
+</button>
+<button type="button" data-route="baqala">
+<span class="rt-icon rt-mini">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<rect x="19" y="32" width="82" height="68" rx="5" fill="#075049"/><rect x="24" y="38" width="72" height="56" rx="2" fill="#fff5ca"/>
+<path d="M24 64h34v30H24z" fill="#a6e3eb"/><path d="M24 86 49 62h-9L24 77zm8 8 26-26v11L43 94z" fill="#fafff9"/>
+<rect x="62" y="61" width="29" height="39" rx="2" fill="#087559"/><rect x="67" y="65" width="19" height="27" rx="1" fill="#7ad8c8"/>
+<path d="M13 48 23 24h74l10 24v5q-8 12-16 2-8 11-16 0-7 10-15 1-8 9-15-1-8 11-16 0-8 10-16-2Z" fill="#fff9e8"/>
+<path d="M13 48 23 24h12l-6 24v7q-8 10-16-2Zm32 0 3-24h12v32q-8 9-15-1ZM75 48 72 24h13l6 24v7q-8 11-16 0Z" fill="#f05531"/>
+<rect x="20" y="21" width="80" height="11" rx="4" fill="#078859"/><rect x="13" y="95" width="94" height="7" rx="3" fill="#fffbec"/>
+</svg><b aria-hidden="true"></b></span>
+<strong>Baqala</strong><small>Explore in 3D</small>
+</button>
+</div>
+</div>
+
+<div class="rt-window" hidden>
+<section class="rt-paper" aria-label="Professional portfolio" hidden></section>
+<div class="shop-screen" hidden>
+<!-- STORE -->
+</div>
+<div class="rt-splash" aria-hidden="true" hidden></div>
+</div>
+</div>
+<style>
+#rayan-home{container-type:inline-size;text-align:left}
+#rayan-home [hidden]{display:none!important}
+#rayan-home .rt-scene{position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;text-align:center;height:clamp(374px,68cqw,660px);border-radius:16px;font:500 16px/1.22 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#152635}
+#rayan-home .rt-scene *{box-sizing:border-box}
+#rayan-home .rt-scene [hidden]{display:none!important}
+#rayan-home .rt-scene :is(h2,p){margin:0;color:inherit}
+#rayan-home .rt-scene button{border:0;background:transparent;color:inherit;padding:0;cursor:pointer;outline-offset:3px;font:inherit;letter-spacing:inherit}
+#rayan-home .rt-scene button:focus-visible{outline:3px solid #2869fa}
+#rayan-home .rt-scene i{font:normal 1.1em/1 Arial}
+#rayan-home .rt-title{position:absolute;top:15%;width:100%;z-index:1;pointer-events:none}
+#rayan-home .rt-title p{font-size:clamp(13px,2.1cqw,20px);letter-spacing:-.02em;margin:9px 0 0}
+#rayan-home .apps{background:linear-gradient(155deg,#251c59 5%,#573ba2 35%,#9759a2 67%,#3d1956);color:#fffcff}
+#rayan-home .rt-waves{position:absolute;inset:0;width:100%;height:100%}
+#rayan-home .apps h2{font:650 clamp(46px,8.4cqw,86px)/1 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;letter-spacing:-.055em}
+#rayan-home .apps p{font-size:clamp(15px,2.5cqw,25px)}
+#rayan-home .rt-dock{position:absolute;top:44%;left:50%;transform:translateX(-50%);display:flex;gap:min(3.8cqw,42px)}
+#rayan-home .rt-dock button{display:flex;width:clamp(116px,21cqw,220px);flex-direction:column;align-items:center;gap:4px;border-radius:12px;text-shadow:0 2px 9px #260322cd}
+#rayan-home .rt-icon{width:clamp(82px,15cqw,150px);aspect-ratio:1;position:relative;border-radius:24%;box-shadow:0 10px 20px #21113b40,inset 0 2px 3px #fff6,inset 0 -3px 3px #29122420;transition:transform .25s;margin-bottom:min(1.1cqw,13px)}
+#rayan-home .rt-icon svg{display:block;width:100%;filter:drop-shadow(0 3px 3px #23104330)}
+#rayan-home .rt-case{background:linear-gradient(#70d4ff,#2061ec)}
+#rayan-home .rt-mini{background:linear-gradient(#ffdc57,#ff902f)}
+#rayan-home .rt-mini b{position:absolute;right:-8%;top:-9%;border-radius:50%;width:30%;aspect-ratio:1;background:#fb423f;display:grid;place-items:center;font:500 clamp(15px,2.7cqw,27px)/1 Arial;text-shadow:none;box-shadow:0 2px 4px #79112142}
+@media(hover:hover){#rayan-home .rt-dock button:hover .rt-icon{transform:scale(1.055) translateY(-2px)}}
+#rayan-home .rt-dock strong{font-size:clamp(16px,2.6cqw,26px)}
+#rayan-home .rt-dock small{font-size:clamp(12px,1.8cqw,18px);font-weight:600;text-shadow:0 1px 4px #281046,0 0 9px #251848}
+#rayan-home .rt-dock button:focus-visible{outline:3px solid white}
+#rayan-home .rt-dock button:active .rt-icon{transform:scale(.93);filter:brightness(.9);transition-duration:.075s}
+#rayan-home .rt-scene button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* FORMAL_STYLE */
+#rayan-home .shop-screen{position:relative}
+#rayan-home #rayan-market .launch-home{width:auto;padding:0 13px;font-size:14px;gap:6px}
+#rayan-home .paper-list .launch-home{margin-bottom:14px}
+@container(max-width:600px){
+ #rayan-home #rayan-market .launch-home{width:44px;padding:0}
+ #rayan-home #rayan-market .launch-home span{display:none}
+}
+@container(max-width:389px){
+ #rayan-home #rayan-market .topline{left:8px;gap:4px}
+ #rayan-home #rayan-market .groceries.round:is(.groceries) span{display:none}
+}
+#rayan-home .rt-window{position:relative}
+#rayan-home.rt-moving{position:relative;isolation:isolate;height:100dvh;overflow:hidden;overflow:clip}
+#rayan-home.rt-moving .rt-scene,#rayan-home.rt-moving .rt-window{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#rayan-home.rt-moving .rt-window{z-index:2;transform-origin:center;will-change:transform,clip-path}
+#rayan-home.rt-moving .rt-scene{will-change:transform,filter}
+#rayan-home.rt-moving .rt-icon.rt-origin{opacity:0;transition:none;transform:none}
+#rayan-home.rt-moving .rt-dock button:focus-visible{outline-color:transparent}
+#rayan-home .rt-splash{position:absolute;inset:0;display:grid;place-items:center;z-index:10;pointer-events:none}
+#rayan-home .rt-splash svg{width:min(100cqw,100dvh);height:min(100cqw,100dvh);display:block;filter:drop-shadow(0 3px 3px #23104330)}
+@media(prefers-reduced-motion:reduce){
+ #rayan-home .rt-icon{transition:none}
+ #rayan-home .rt-dock button:is(:active,:hover,:focus-visible) .rt-icon{transform:none}
+}
+</style>
+<script>
+/* LAUNCH */
+</script>

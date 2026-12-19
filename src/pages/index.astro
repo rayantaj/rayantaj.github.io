@@ -1,5 +1,80 @@
 ---
-import HomePage from "../components/HomePage.astro";
----
+import { buildPortfolio } from '../../portfolio/build.mjs';
 
-<HomePage locale="en" />
+const { html, catalog } = buildPortfolio();
+const { title: name, role, location, info: email } = catalog.cashier;
+const title = name + ' · ' + role;
+const description = 'Explore ' + name + '’s apps, websites, open source projects and experience in a classic portfolio or a walkable 3D baqala.';
+const url = new URL('/', Astro.site);
+const og = new URL('/og.png', url);
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name,
+  jobTitle: role,
+  url: url.href,
+  email: 'mailto:' + email,
+  sameAs: [
+    'https://github.com/' + catalog.social.github,
+    'https://x.com/' + catalog.social.x,
+    'https://substack.com/@' + catalog.social.substack,
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={name} />
+    <link rel="canonical" href={url.href} />
+    <link rel="alternate" hreflang="en" href={url.href} />
+    <link rel="alternate" hreflang="ar" href={new URL('/ar', url).href} />
+    <link rel="alternate" hreflang="x-default" href={url.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url.href} />
+    <meta property="og:image" content={og.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og.href} />
+    <script type="application/ld+json" set:html={JSON.stringify(profile).replaceAll('<', '\\u003c')} />
+    <style is:inline>
+    body { margin:0; background:#fff; color-scheme:light dark }
+    body #rayan-home .rt-scene { height:max(380px,100dvh); border-radius:0 }
+    body #rayan-home .rt-paper { min-height:100dvh; border-radius:0 }
+    body #rayan-home .shop-screen { background:#fff2d1; min-height:100dvh; display:grid; place-items:center }
+    @media(max-height:630px){
+      body #rayan-home .apps h2{font-size:clamp(40px,min(12dvh,9cqw),70px)}
+      body #rayan-home .apps p{font-size:clamp(15px,3.6dvh,21px)}
+      body #rayan-home .rt-icon{width:clamp(80px,min(22dvh,16cqw),138px);margin-bottom:6px}
+      body #rayan-home .rt-dock strong{font-size:clamp(16px,3.7dvh,22px)}
+      body #rayan-home .rt-dock small{font-size:clamp(13px,2.9dvh,16px)}
+    }
+    body #rayan-market { width:100%; max-width:170dvh }
+    body #rayan-market .play { height:clamp(420px,100dvh,150cqw); border-radius:0 }
+    body #rayan-market .play.app-open { height:auto }
+    @container(min-width:566px) {
+      body #rayan-market .extra-reading .inspect, body #rayan-market .inspect.product { min-height:clamp(520px,100dvh,150cqw) }
+    }
+    @container(max-width:565px) {
+      body #rayan-market .play.reading:not(.app-open):not(.extra-reading) { height:clamp(555px,100dvh,150cqw) }
+    }
+  </style>
+    <noscript><style is:inline>#rayan-home{display:none} body{max-width:64ch;margin:10vh auto;padding:1rem;font:18px/1.5 system-ui}</style></noscript>
+  </head>
+  <body>
+    <noscript>
+      <h1>{name}</h1>
+      <p>{role} · {location}</p>
+      <p>{catalog.sections.about.items[0].summary}</p>
+      <a href={'mailto:' + email}>Email me</a>
+      <a href={profile.sameAs[0]}>GitHub</a>
+      <ul>{catalog.apps.map(app => <li>{app.store ? <a href={app.store}>{app.title}</a> : app.title} — {app.tag}</li>)}</ul>
+    </noscript>
+    <Fragment set:html={html} />
+  </body>
+</html>

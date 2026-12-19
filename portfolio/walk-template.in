@@ -1,0 +1,289 @@
+<div id="rayan-market" aria-label="Rayan’s Baqala, a walkable portfolio">
+  <div class="play">
+    <canvas aria-label="First-person grocery shop. Walk with W A S D, turn with arrow keys, or use the shop shortcuts. Try the door to shake the sign."></canvas>
+    <div class="edges"></div>
+    <div class="shelf-items" aria-label="Pick up an item"></div>
+    <nav class="contact-icons" aria-label="Contact Rayan"></nav>
+    <div class="topline">
+      <button class="round" data-action="home" aria-label="Return to entrance" hidden><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg></button>
+      <button class="round" data-action="help" aria-label="How to play">?</button>
+      <button class="round groceries" data-action="menu" aria-expanded="false" aria-label="All aisles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 4-7m8 7-4-7"/><path d="M3 10h18l-2 10H5Z" fill="#ffce45"/><path d="M2 10h20m-10 3v4m-4-4 .6 4m7.4-4-.6 4"/></svg><span>All aisles</span></button>
+      <button class="round street" data-action="street" aria-label="Street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2-6q.4-1 1.5-1h9Q18 6 18 7l2 6" fill="#7adbe4"/><rect x="2" y="11" width="20" height="8" rx="3" fill="#ffae42"/><path d="M4 19v2h2v-2m12 0v2h2v-2M2 9h2m16 0h2M6 15h1m10 0h1"/></svg><span>Street</span></button>
+      <button class="round traffic" hidden data-action="traffic" aria-label="Pause traffic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg></button>
+    </div>
+    <div class="aim" aria-hidden="true"></div>
+    <div class="toast" hidden></div>
+    <div class="pad" hidden><div></div></div>
+    <div class="quick">
+      <button data-action="fridge"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="19" rx="2" fill="#52ded6"/><path d="M5 10h14M9 6v1M9 13v3M8 21v1m8-1v1"/></svg>Apps</button>
+      <button data-action="web"><svg viewBox="0 0 24 24"><path fill="#ffaf5a" d="M2 4h20v14H2z"/><path d="M2 8h20m-10 10v3m-4 0h8M5 6h1"/></svg>Websites</button>
+      <button data-action="cans"><svg viewBox="0 0 24 24"><path fill="#ff8062" d="M5 5v14c1 3.5 13 3.5 14 0V5"/><ellipse cx="12" cy="5" rx="7" ry="2.6" fill="#ffde82"/><path d="M5 9c1 3.5 13 3.5 14 0M5 16c1 3.5 13 3.5 14 0"/></svg>Cans</button>
+      <button data-action="checkout"><svg viewBox="0 0 24 24"><path fill="#ffcc4c" d="M3 16h18v5H3zM3 16l3-9h11l4 9M8 7V3h8v4"/><path d="M8 10h2m3 0h2m-8 3h3m3 0h3M10 18.5h4"/></svg>Cashier</button>
+    </div>
+    <div class="contextbar" hidden>
+      <button class="round" aria-label="Walk back to the entrance" data-action="home"><svg viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></svg><span hidden>Shop</span></button>
+      <button class="use" data-action="use"></button>
+      <button class="round" aria-label="Browse items by name" data-action="browse"><svg viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1m-1 7h1"/></svg></button>
+    </div>
+    <div class="selector" hidden></div>
+    <div class="directory" role="dialog" aria-label="All aisles" aria-modal="true" hidden>
+     <section><header>All aisles<button data-action="menu" aria-label="Close aisles">×</button></header>
+     <div class="stop-grid"></div><div class="pets" aria-label="Meet the cats"><button data-action="pet0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f0a052" d="M4 10V3l5 4h6l5-4v7c7 15-23 15-16 0ZM8 12v1m8-1v1m-5 2h2"/></svg></button><button data-action="pet1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#819197" d="M4 10V3l5 4h6l5-4v7c7 15-23 15-16 0ZM8 12v1m8-1v1m-5 2h2"/></svg></button><button data-action="pet2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fbf6e5" d="M4 10V3l5 4h6l5-4v7c7 15-23 15-16 0ZM8 12v1m8-1v1m-5 2h2"/></svg></button></div></section>
+    </div>
+    <div class="guide" hidden>
+      <div class="paper">
+        <small>Rayan’s Baqala</small>
+        <h2>Take a look around</h2>
+        <p>Tap the floor to walk. Drag to look around. You can also use WASD to walk and the arrows to turn.</p>
+        <p>Choose All aisles to jump to a section or meet the cats. Open either fridge and pick a drink.</p>
+        <p>Pick a can for experience, pull a lever for experiments or tap the icons above the cashier to get in touch.</p>
+        <p>Tap the car to face the street. Try the door and watch the sign.</p>
+        <button data-action="help">Back to the shop</button>
+      </div>
+    </div>
+    <div class="inspect" hidden>
+      <div class="itemspace"></div>
+      <img class="appshot" alt="" hidden>
+      <button class="round putback" aria-label="Put back" data-action="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button class="peek" data-action="peek" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4"/></svg><span>View app</span></button>
+      <div class="paper note">
+        <div class="shopname">Rayan’s Baqala</div>
+        <div class="ticket-head" hidden><span class="ticket-brand">Rayan’s Baqala</span><span class="item-no"></span></div>
+        <div class="product-header">
+          <img class="app-icon" alt="" draggable="false" hidden>
+          <div><small></small><h2></h2></div>
+        </div>
+        <p class="story"></p>
+        <div class="app-copy" hidden>
+          <h3>The story</h3><p class="origin"></p>
+          <h3>The vision</h3><p class="vision"></p>
+        </div>
+        <p class="lesson" hidden></p><code class="example" hidden></code>
+        <p class="tally" hidden></p>
+        <p class="tech"></p>
+        <div class="more">
+          <a class="item-link" target="_blank" rel="noopener noreferrer" hidden></a>
+          <a class="store-link" target="_blank" rel="noopener noreferrer" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+            <span>Download on the<strong>App Store</strong></span>
+          </a>
+          <span class="private-label" hidden>Private project</span>
+          <button data-action="picture">View app</button><button data-action="next">Next →</button>
+        </div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+    <div class="loading">Opening the shop…</div>
+  </div>
+  <div class="announcement" role="status" aria-live="polite"></div>
+</div>
+<style>
+#rayan-market{container-type:inline-size;--sea:#004d39;--vanilla:#fffef2;--gold:#ffac41;--rim:0 3px 0 var(--sea),0 6px 14px #86391129;color:var(--sea);font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#rayan-market *{box-sizing:border-box}
+#rayan-market [hidden]{display:none!important}
+#rayan-market .play{isolation:isolate;overflow:hidden;position:relative;width:100%;height:clamp(420px,61cqw,690px);background:#b8efec;border-radius:15px;user-select:none;-webkit-user-select:none}
+#rayan-market canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#rayan-market canvas:active{cursor:grabbing}
+#rayan-market .edges{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#ffeba30a,transparent 45%)}
+#rayan-market button {font:inherit;font-weight:650;letter-spacing:-.015em;color:inherit;cursor:pointer;border:0;background:transparent;padding:0 13px;display:flex;align-items:center;justify-content:center;gap:7px;height:43px;border-radius:30px;white-space:nowrap;touch-action:manipulation;transition:background .14s}
+#rayan-market button svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#rayan-market .topline,#rayan-market .putback {position:absolute;top:14px;left:14px;display:flex;gap:7px}
+#rayan-market .quick,#rayan-market .round,#rayan-market .use,#rayan-market .selector {background:var(--vanilla);color:var(--sea);border:2px solid var(--sea);box-shadow:var(--rim)}
+#rayan-market .quick,#rayan-market .contextbar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;border-radius:35px;gap:3px;max-width:calc(100% - 12px)}
+#rayan-market .quick{padding:4px 6px;background:linear-gradient(90deg,#ff8015 33%,#00865c 33% 66%,#ed2c26 66%) bottom center/90% 4px no-repeat,var(--vanilla)}
+#rayan-market .quick button{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-size:15px;font-weight:750;height:44px;position:relative}
+#rayan-market .quick button+button:before{position:absolute;left:-2px;height:16px;width:1px;content:"";background:#47513931}
+#rayan-market .quick button svg{width:23px;height:23px}
+#rayan-market .quick button:hover svg{transform:rotate(-8deg)}
+#rayan-market .contextbar {gap:7px}
+#rayan-market .round {width:43px;height:43px;font-size:18px;font-weight:650;padding:0;flex:none}
+#rayan-market .round:is(.groceries,.street){width:auto;padding:0 14px;font-size:14px}
+#rayan-market .round:is(.groceries,.street) svg{height:22px;width:22px}
+@container(max-width:565px){
+ #rayan-market .round:is(.groceries,.street) span{display:none}
+ #rayan-market .round:is(.groceries,.street){width:44px;padding:0}
+}
+#rayan-market .contextbar .round:has(span:not([hidden])){width:auto;font-size:15px;padding:0 14px}
+#rayan-market .use {background:var(--gold);color:var(--sea);padding:0 20px;height:46px;font-size:15px}
+#rayan-market button:hover {background-color:#ffe18a;color:var(--sea)}
+#rayan-market button:active{translate:0 2px}
+#rayan-market button:focus-visible {outline:3px solid #ffac56;outline-offset:1px}
+#rayan-market .toast{position:absolute;left:50%;transform:translateX(-50%);background:var(--sea);color:var(--vanilla);box-shadow:0 2px 9px #21020030;bottom:79px;padding:6px 14px;border-radius:14px;font-size:13px;pointer-events:none;white-space:nowrap;text-align:center}
+#rayan-market .contact-icons:has(a:is(:hover,:focus))~.toast{top:auto;bottom:78px;width:max-content;max-width:92%}
+#rayan-market .contact-icons{position:absolute;inset:0;pointer-events:none}
+#rayan-market .contact-icons a{position:absolute;pointer-events:auto;border-radius:18%;touch-action:none;display:block}
+#rayan-market .contact-icons a:is(:hover,:focus-visible){outline:3px solid #ffb831;outline-offset:-2px;background:#ffdd540d;box-shadow:0 0 10px #e5833270}
+#rayan-market .shelf-items{position:absolute;inset:0;pointer-events:none}
+#rayan-market .shelf-items button {position:absolute;pointer-events:auto;min-height:44px;border-radius:6px;touch-action:none}
+#rayan-market .shelf-items button:is(:hover,:focus-visible){background:#fff9b815;box-shadow:inset 0 0 0 2px #ffebad,0 0 12px #ffc04e66}
+#rayan-market .aim{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#fffcdf;box-shadow:0 0 1px 1px #3f221360;transform:translate(-50%,-50%);pointer-events:none}
+#rayan-market .pad {position:absolute;bottom:78px;left:16px;width:82px;height:82px;border-radius:50%;border:1px solid #ffffff8a;background:#10343449;touch-action:none}
+#rayan-market .pad div {width:37px;height:37px;margin:21.5px auto 0;border-radius:50%;background:#fff7dbab}
+#rayan-market .selector {position:absolute;left:50%;transform:translateX(-50%);bottom:73px;padding:6px;display:grid;grid-template-columns:auto auto;border-radius:18px;max-width:97%}
+#rayan-market .selector button {font-size:14px}
+#rayan-market .inspect,#rayan-market .guide,#rayan-market .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#rayan-market .guide,#rayan-market .loading{background:#ffefaacc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#rayan-market .loading{pointer-events:none}
+#rayan-market .paper-list{background:var(--vanilla);border-top:7px solid #00865c;padding:16px 6%;overflow-wrap:anywhere}
+#rayan-market .paper-list summary{cursor:pointer;font-weight:bold;font-size:16px;padding:12px 0;border-top:1px dashed #a3a687}
+#rayan-market .paper-list a{display:inline-block;color:#005740;font-weight:bold;margin-right:1em;padding:12px 0}
+#rayan-market .paper-list pre{white-space:pre-wrap}
+#rayan-market .inspect {pointer-events:none;justify-content:flex-end;padding:18px 7% 18px 48%}
+#rayan-market .inspect :is(button,.paper){pointer-events:auto}
+#rayan-market .itemspace{position:absolute;inset:0 56% 0 0;pointer-events:auto;touch-action:none;cursor:grab}
+#rayan-market .itemspace:active{cursor:grabbing}
+#rayan-market .paper {text-align:left;position:relative;background:linear-gradient(100deg,#fff5d8,#fffef5 46%,#fffae8);color:#223731;max-width:min(360px,92%);width:100%;padding:23px 24px;box-shadow:1px 3px 0 #bd7d3c47,3px 12px 24px #87462730;transform:rotate(-1.4deg);line-height:1.4;font-size:15px}
+#rayan-market .shopname:after{display:block;content:"";height:6px;margin-top:9px;background:linear-gradient(to bottom,#ff8015 33%,#00865c 33% 66%,#ed2c26 66%)}
+#rayan-market .note{max-width:360px;transform:rotate(1.5deg);user-select:text;-webkit-user-select:text}
+#rayan-market .paper h2{font:bold clamp(24px,3cqw,36px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:7px 0 13px;color:var(--sea)}
+#rayan-market .paper p{margin:11px 0;font-size:inherit;line-height:inherit}
+#rayan-market .paper small{color:#934129;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase}
+#rayan-market .paper .tech{border-top:1px dashed #948269;padding-top:11px;font:600 13px/1.45 ui-monospace,monospace;letter-spacing:-.03em;overflow-wrap:anywhere}
+#rayan-market .shopname{font:bold 21px/1.1 Arial,sans-serif;text-align:center;border-bottom:1px dashed #948269;margin-bottom:13px;padding-bottom:10px}
+#rayan-market .paper .tally {font:600 12px/1.45 ui-monospace,monospace;color:#87542c}
+#rayan-market .inspect.contact .tech {font:650 clamp(14px,1.95cqw,17px)/1.35 ui-monospace,monospace;cursor:text;user-select:all;-webkit-user-select:all}
+#rayan-market .inspect.contact .shopname {font-size:17px}
+#rayan-market .paper button{display:inline-flex;background:#056963;color:#fffcef;font-size:13px;height:40px;padding:0 15px}
+#rayan-market .paper button:hover{background:#075362}
+#rayan-market .more {display:flex;align-items:center;gap:7px}
+#rayan-market .more button+button {background:transparent;color:#144d43;text-decoration:underline;text-underline-offset:3px}
+#rayan-market .more button+button:hover {background:#eee0bb;color:#07372e}
+#rayan-market .barcode {height:17px;margin:14px 15% 0;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 6px,currentColor 6px 10px, transparent 10px 13px,currentColor 13px 15px,transparent 15px 19px)}
+#rayan-market .appshot{position:absolute;left:24%;top:50%;transform:translate(-50%,-50%);max-width:40%;max-height:78%;border-radius:16px;box-shadow:0 0 0 5px #13130f,0 12px 35px #110b0a69;pointer-events:none}
+#rayan-market .announcement{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+@container (max-width:750px){
+ #rayan-market .inspect {padding:15px 4% 15px 44%}
+ #rayan-market .paper {font-size:14px;padding:18px}
+ #rayan-market .appshot{left:21%;max-width:36%}
+ #rayan-market .shopname{margin-bottom:9px}
+}
+@container (max-width:565px){
+ #rayan-market .play {height:clamp(350px,96cqw,450px)}
+ #rayan-market .guide .paper {font-size:13px}
+ #rayan-market .play.reading {height:555px}
+ #rayan-market .inspect {align-items:flex-end;padding:0 14px 20px;justify-content:center}
+ #rayan-market .paper {padding:16px 18px}
+ #rayan-market .paper p{margin:8px 0}
+ #rayan-market .paper h2{font-size:24px;margin:5px 0}
+ #rayan-market .barcode,#rayan-market .shopname{display:none}
+ #rayan-market .itemspace{inset:0 0 49% 0}
+ #rayan-market .appshot{left:50%;top:25%;max-height:41%;max-width:70%}
+ #rayan-market .quick{padding:2px 5px;gap:0}
+ #rayan-market .quick button{padding:0 9px;font-size:13px;gap:5px;height:44px}
+ #rayan-market .quick svg{width:16px;height:16px}
+ #rayan-market .use {font-size:14px;padding:0 13px}
+ #rayan-market .round{height:44px;width:44px}
+ #rayan-market .pad{height:68px;width:68px;bottom:72px}
+ #rayan-market .pad div{margin-top:15px}
+ #rayan-market .toast{bottom:auto;top:70px;max-width:86%;white-space:normal}
+ #rayan-market .selector button{padding:0 10px}
+}
+#rayan-market .play.app-open {height:auto}
+#rayan-market .inspect.product {position:relative;inset:auto;min-height:clamp(520px,61cqw,690px);padding:28px 5% 28px 43%;justify-content:center}
+#rayan-market .product .itemspace {right:58%}
+#rayan-market .product .note {max-width:496px;transform:rotate(.65deg);padding:19px clamp(22px,2.8cqw,32px) 24px;box-shadow:0 12px 32px #7b491e36,0 3px 0 #c7844033;background:linear-gradient(100deg,#fff7e0,#fffef5 43%,#fffae9);line-height:1.45;font-size:clamp(14px,1.55cqw,16px)}
+#rayan-market .product .note:before,#rayan-market .product .note:after {content:"";background:inherit;position:absolute;left:0;right:0;height:6px;bottom:-5px;mask:linear-gradient(135deg,#000 50%,transparent 50%) left/10px 100% repeat-x,linear-gradient(225deg,#000 50%,transparent 50%) right/10px 100% repeat-x}
+#rayan-market .product .note:before{top:-5px;bottom:auto;transform:rotate(180deg)}
+#rayan-market .product :is(.shopname,.barcode){display:none}
+#rayan-market .note:has(.ticket-head:not([hidden])) .ticket-head:before{content:"";position:absolute;top:-12px;left:50%;width:25%;height:20px;background:repeating-linear-gradient(125deg,#ff7c60de 0 9px,#ffaf88da 9px 16px);transform:translateX(-50%) rotate(-4deg)}
+#rayan-market .ticket-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px dashed #967d5d;color:#0c6064}
+#rayan-market .ticket-head .ticket-brand{font:700 clamp(14px,2.25cqw,17px)/1.18 Georgia,serif}
+#rayan-market .item-no{font:600 11px/1 ui-monospace,monospace;letter-spacing:.09em}
+#rayan-market .product .product-header {display:flex;align-items:center;gap:14px;margin:16px 0 13px}
+#rayan-market .product .app-icon {width:clamp(53px,6.6cqw,70px);height:auto;aspect-ratio:1;object-fit:contain;flex:none;border-radius:22%;box-shadow:0 3px 7px #4023112a;background:#fff}
+#rayan-market .product .app-icon.mark {padding:9px;background:#172938}
+#rayan-market .product small,#rayan-market .product h3{display:block;letter-spacing:.08em;color:#ad4526;font:700 11px/1.3 ui-monospace,monospace;text-transform:uppercase}
+#rayan-market .product .paper h2{font:700 clamp(24px,3.5cqw,37px)/1.05 Georgia,serif;letter-spacing:-.047em;margin:4px 0 0}
+#rayan-market .product .paper p{margin:0;color:#273832;line-height:1.45}
+#rayan-market .product .paper .story{color:#162c26;font-weight:550}
+#rayan-market .product .paper h3{margin:16px 0 4px}
+#rayan-market .product .paper .tech{font-size:12px;color:#67583e;font-weight:500;border-top:1px dashed #a6946f;margin:16px 0 13px;padding-top:10px}
+#rayan-market .product .more{justify-content:space-between;gap:4px}
+#rayan-market .store-link{border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#00675f;color:#fffef2;padding:8px 16px;min-height:50px;text-decoration:none;font:500 11px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;white-space:nowrap;letter-spacing:0}
+#rayan-market .store-link strong {display:block;font-size:19px;line-height:1.1;letter-spacing:-.035em;font-weight:650}
+#rayan-market .store-link:hover{background:#155648;color:#fff}
+#rayan-market .store-link:focus-visible{outline:3px solid #b64f0f;outline-offset:3px}
+#rayan-market .private-label{color:#315349;font-size:14px;font-weight:650}
+#rayan-market .product .more button+button {font-size:14px;padding:0 8px;height:44px;text-decoration:none}
+#rayan-market .product .peek{pointer-events:auto;position:absolute;left:21%;top:var(--peek-top,85%);transform:translateX(-50%);height:44px;padding:0 17px;border:2px solid var(--sea);background:var(--gold);color:var(--sea);box-shadow:var(--rim);font-weight:750}
+#rayan-market .product .peek:hover{background:#ffe488}
+#rayan-market .product .appshot {left:21%;top:46%;max-height:65%;max-width:35%}
+@container(min-width:566px) and (max-width:750px){
+ #rayan-market .inspect.product{padding:22px 3% 22px 39%}
+ #rayan-market .product .itemspace{right:61%}
+ #rayan-market .product .peek,#rayan-market .product .appshot{left:19.5%}
+ #rayan-market .product .note{padding:16px 19px}
+}
+@container(max-width:565px){
+ #rayan-market .inspect.product{padding:258px 13px 18px;min-height:0;justify-content:center}
+ #rayan-market .product .itemspace{inset:0 0 auto;height:258px}
+ #rayan-market .product .peek{top:12px;left:auto;right:12px;bottom:auto;transform:none;font-size:13px;padding:0 12px}
+ #rayan-market .product .appshot {left:50%;max-width:72%;max-height:174px;border-radius:9px;box-shadow:0 0 0 3px #13130f}
+ #rayan-market .product .note{padding:15px 18px 18px;transform:none;font-size:14px}
+ #rayan-market .product .product-header{margin:12px 0;gap:11px}
+ #rayan-market .product .ticket-head{padding-bottom:8px}
+ #rayan-market .note:has(.ticket-head:not([hidden])) .ticket-head:before{width:23%;height:16px}
+ #rayan-market .product .note h3{margin-top:12px}
+ #rayan-market .product .app-icon{width:48px}
+ #rayan-market .product small,#rayan-market .product h3{font-size:11px;letter-spacing:.045em}
+ #rayan-market .product .more button+button{font-size:13px;padding:0 4px}
+ #rayan-market .store-link{padding:7px 11px;gap:6px}
+ #rayan-market .store-link strong{font-size:18px}
+}
+@media(prefers-reduced-motion: no-preference){
+ #rayan-market .reading .note{animation:baqala-ticket-in .36s cubic-bezier(.2,1.5,.42,1)}
+ #rayan-market .quick button svg{transition:transform .18s}
+ @keyframes baqala-ticket-in{from{translate:0 14px}to{translate:0 0}}
+}
+#rayan-market .directory{position:absolute;inset:0;display:grid;place-items:center;background:#002e24a8;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#rayan-market .directory section{width:min(94%,490px);background:var(--vanilla);border:3px solid var(--sea);border-radius:20px;padding:11px 16px 13px;box-shadow:0 6px var(--sea);color:var(--sea)}
+#rayan-market .directory header{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:900;font-size:22px;letter-spacing:-.8px}
+#rayan-market .directory header:before{content:"";width:33px;height:23px;background:linear-gradient(#ff8015 31%,transparent 31% 35%,#00865c 35% 65%,transparent 65% 69%,#ed2c26 69%)}
+#rayan-market .directory header button{margin-left:auto;width:44px;font-size:25px}
+#rayan-market .stop-grid,#rayan-market .pets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0}
+#rayan-market .stop-grid button{height:60px;background:#f5eed7;border-radius:9px;gap:4px;flex-direction:column;font-size:14px;font-weight:750;padding:0}
+#rayan-market .stop-grid button svg{width:23px;height:23px;color:#00724e}
+#rayan-market .stop-grid button:nth-child(3n) svg{color:#bb352b}
+#rayan-market .stop-grid button:nth-child(3n + 1) svg{color:#a9470d}
+#rayan-market .stop-grid button.here,#rayan-market .stop-grid button:hover,#rayan-market .pets button:hover{background:#ffce5f}
+#rayan-market .pets{border-top:1px dashed #488371;margin:11px 0 0;padding-top:8px}
+#rayan-market .pets button{font-size:14px;gap:5px;height:44px;background:#dcefe3;border-radius:10px}
+#rayan-market .pets svg{width:22px;height:22px}
+#rayan-market .item-link{display:inline-flex;background:var(--sea);color:var(--vanilla);padding:9px 13px;align-items:center;text-decoration:none;font-weight:bold;border-radius:11px;min-height:44px}
+#rayan-market .more{flex-wrap:wrap}
+#rayan-market .more button[data-action=next]{margin-left:auto}
+#rayan-market .example{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.4 monospace;background:#e7f0d9;color:#124734;padding:10px;border-radius:8px;margin-bottom:10px}
+#rayan-market .note .lesson{color:#155940;font-weight:600}
+#rayan-market .play.reading.extra-reading{height:auto}
+#rayan-market .extra-reading .inspect{position:relative;inset:auto;min-height:clamp(500px,61cqw,690px);padding-block:24px}
+#rayan-market .extra-reading .note{overflow-wrap:anywhere}
+#rayan-market .pets button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#rayan-market .pets svg{flex:none}
+@container(max-width:565px){
+ #rayan-market .extra-reading .inspect{min-height:570px;padding:196px 14px 20px}
+}
+@container(max-width:650px){
+ #rayan-market .directory section{padding:5px 9px 8px;width:min(96%,450px)}
+ #rayan-market .directory header{font-size:19px}
+ #rayan-market .stop-grid{gap:4px;margin:3px 0}
+ #rayan-market .stop-grid button{height:49px;gap:1px;font-size:clamp(11px,3.2cqw,13px)}
+ #rayan-market .stop-grid button svg{width:18px;height:18px}
+ #rayan-market .pets{margin-top:6px;padding-top:6px}
+ #rayan-market .pets button{font-size:12px;padding:0 2px}
+ #rayan-market .groceries.round:is(.groceries) span{display:inline}
+ #rayan-market .groceries.round:is(.groceries){width:auto;padding:0 10px}
+ #rayan-market .quick button{padding:0 9px;font-size:13px}
+}
+@container(max-width:416px){
+ #rayan-market .quick button svg{display:none}
+ #rayan-market .quick button{padding:0 10px;font-size:12px}
+ #rayan-market .more{font-size:12px;gap:4px}
+ #rayan-market .more button{padding:0 8px}
+}
+</style>
+<script>
+/* THREE_BUNDLE */
+</script>
+<script>
+/* PLAY_SCRIPT */
+</script>
