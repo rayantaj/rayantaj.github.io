@@ -4,7 +4,7 @@
 
 - [Portfolio](https://rayantaj.github.io/#portfolio) includes Apps, Websites, Open source, Experience, Writings and About.
 - [Baqala](https://rayantaj.github.io/#baqala) is a walkable Three.js store. Use the shortcuts or All aisles to jump to a section. Browsers without WebGL get a text directory.
-- [Arabic portfolio](https://rayantaj.github.io/ar/) uses the existing Arabic layout and content.
+- [`/ar`](https://rayantaj.github.io/ar/) and [`/ar/`](https://rayantaj.github.io/ar/) redirect to the root portfolio.
 
 ## Local development
 
@@ -19,7 +19,7 @@ Before publishing, run `npm test` for the shop and catalog checks, then `npm run
 
 ## Editing the site
 
-The two English views share [portfolio/shop-config.json](portfolio/shop-config.json). The Arabic page has its own copy in [src/data/content.ts](src/data/content.ts).
+The two English views share [portfolio/shop-config.json](portfolio/shop-config.json).
 
 - Edit `cashier` for the name, job title, city, introduction and email. Put an exact section, app or employer name in square brackets to make it clickable. For example, `[Apps]` opens the full app list. Enter social handles without @ in `social`.
 - Add up to six entries to `apps` and three to `experience`. Keep the app IDs stable. Use an Apple App Store URL for `store`, or `null` for a private project. Store images in `portfolio/media`.

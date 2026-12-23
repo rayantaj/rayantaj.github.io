@@ -12,9 +12,8 @@ interface Props {
 const { locale, title, description } = Astro.props;
 const t = copy[locale];
 const dir = locale === "ar" ? "rtl" : "ltr";
-const home = locale === "ar" ? "/ar" : "/";
+const home = "/";
 const enUrl = new URL("/", Astro.site);
-const arUrl = new URL("/ar", Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(locale === "ar" ? "/og-ar.png" : "/og.png", Astro.site);
 const other = locale === "ar" ? "en_US" : "ar_SA";
@@ -66,7 +65,6 @@ const jsonLd = {
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href={canonical.href} />
     <link rel="alternate" hreflang="en" href={enUrl.href} />
-    <link rel="alternate" hreflang="ar" href={arUrl.href} />
     <link rel="alternate" hreflang="x-default" href={enUrl.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={title} />
@@ -100,10 +98,6 @@ const jsonLd = {
           }
         </nav>
         <div class="tools">
-          <div class="lang" role="group" aria-label={t.langLabel}>
-            <a href="/" hreflang="en" lang="en" data-keep-hash aria-current={locale === "en" ? "true" : undefined}>EN</a>
-            <a href="/ar" hreflang="ar" lang="ar" data-keep-hash aria-current={locale === "ar" ? "true" : undefined}>عربي</a>
-          </div>
           <button id="theme" type="button" class="theme" aria-label={t.theme}>
             <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M14.5 2.5a8.5 8.5 0 1 0 7 12.2A7 7 0 0 1 14.5 2.5Z"></path>

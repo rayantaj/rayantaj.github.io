@@ -8,5 +8,9 @@ export default defineConfig({
   // User site (username.github.io) is served from the domain root.
   base: "/",
   trailingSlash: "never",
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/ar\/?$/.test(new URL(page).pathname),
+    }),
+  ],
 });
