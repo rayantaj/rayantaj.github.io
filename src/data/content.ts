@@ -11,10 +11,6 @@ export function mailto(locale: Locale) {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
 
-export function otherLocalePath(locale: Locale) {
-  return locale === "en" ? "/ar" : "/";
-}
-
 type Copy = Record<Locale, string>;
 
 export interface Shot {
