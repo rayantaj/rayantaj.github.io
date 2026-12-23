@@ -267,6 +267,15 @@
           "isPortfolio": true,
           "url": "https://rayantaj.github.io/#portfolio",
           "repository": "https://github.com/rayantaj/rayantaj.github.io"
+        },
+        {
+          "title": "Pigeon Post",
+          "tag": "Send a little note",
+          "summary": "Pick a pigeon courier, write a note with a custom stamp, nickname, or dice prompt, then share a link. Your friend opens it and the pigeon delivers the note. Lock it with a secret code if you want extra privacy.",
+          "info": "pigeon-post.raytechlab.workers.dev",
+          "color": "#192f50",
+          "mark": "♥",
+          "url": "https://pigeon-post.raytechlab.workers.dev/"
         }
       ]
     },
