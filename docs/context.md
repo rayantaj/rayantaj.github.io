@@ -1,38 +1,36 @@
-# Rayan Taj portfolio: project map
+Rayan Taj portfolio: a static, bilingual (English and Arabic RTL) site showing Rayan's iOS apps, work and contact.
+Live pages: / (English) and /ar (Arabic). Live site changes need a manual merge by Ray.
 
-A static, bilingual personal site for Rayan Taj, a senior iOS engineer (per README). English at `/`, Arabic RTL at `/ar`.
-Stack: Astro (^7.4.14 in package.json), @astrojs/sitemap, Fontsource fonts (Fraunces, Outfit, Cairo). Output is static in `dist/`. Minimum OS: not applicable (web).
+Stack: Astro 7 (static output), TypeScript, three.js 0.187, Fontsource (Space Grotesk, IBM Plex Sans Arabic), @astrojs/sitemap.
+Minimum OS: none (static website for modern browsers).
 
-## Where things live
-- `src/pages/index.astro`: English route; renders `HomePage` with locale en.
-- `src/pages/ar.astro`: Arabic route (RTL).
-- `src/pages/404.astro`, `src/pages/robots.txt.ts`: 404 page and robots.txt.
-- `src/components/HomePage.astro`: the page body, shared by both locales.
-- `src/components/Device.astro`: device frame used in the app showcase.
-- `src/components/LinkedInLink.astro`: LinkedIn link.
-- `src/layouts/Base.astro`: HTML shell.
-- `src/data/content.ts`: all copy, links (LinkedIn, App Store developer page), the contact email and the mailto helper, in EN and AR.
-- `src/scripts/site.ts`: client script for theme, scroll reveals and pointer tilt; motion stops when reduced motion is requested.
-- `src/styles/global.css`: all styles.
-- `public/`: favicon, `media/`, og.png, og-ar.png.
-- `astro.config.mjs`: site from `SITE_URL` (default https://rayantaj.github.io), base `/`, trailingSlash never, sitemap.
-- `vercel.json`: security headers and `/media` cache. Present, but the README says GitHub Pages.
-- `.github/workflows/deploy.yml`: deploy workflow (per README; contents not opened).
-- `docs/`: this memory (context.md, decisions.md).
+Where things live:
+- src/pages/index.astro: English page. src/pages/ar.astro: Arabic page (RTL).
+- src/pages/404.astro, src/pages/robots.txt.ts: error page and crawl rules.
+- src/pages/concepts/: concept pages (town, control, rayos). Linkage from the live site not verified.
+- src/layouts/Base.astro: HTML shell with lang and dir.
+- src/components/SeoHead.astro: meta, Open Graph and sitemap tags.
+- src/components/DeskPage.astro: 3D desk scene component (842 lines, untracked; see Known debt).
+- src/data/content.ts: all copy in English and Arabic, the app list, email and URLs. Edit copy here.
+- src/scripts/site.ts: client script.
+- src/styles/global.css: global styles.
+- public/media/<app>/: app icons and screenshots (webp), agenthq assets. Served as-is.
+- public/og.png, og-ar.png, favicon.svg, .nojekyll: static files.
+- .github/workflows/deploy.yml: deploy workflow (not read in detail). vercel.json also present.
+- dist/: generated build output. Do not edit.
 
-## How it is checked
-- Build: `npm run build` (runs `astro build`). This is the runner check.
-- Dev: `npm run dev`. Preview: `npm run preview`.
-- Visual checks need a browser; the text-only researcher could not screenshot.
+Concept work (T-224, T-225): drawn boards, prototypes and videos live in the assigned marketing artifact folder on the T-225 branch, not in src/. Rounds 1 to 4 are rejected history; the 3D desk is an exploration only, not production approval.
 
-## Rules
-- The phone number is not published (README). Email remains the existing contact option.
-- Orange is a known preference but fails as text on cream; see decisions.
-- Redesign work is report-only until Ray approves a direction.
+How it's checked: npm run build (astro build). No test files were found in the listing.
 
-## Known debt and gaps
-- Redesign concept images are not produced (T-224 criterion 2 is open; separate artifact task needed).
-- Freelance audience is an assumption, not confirmed.
-- Tabby dates and the 12-in-12 challenge are unknown; profile URLs are missing.
-- Deploy target unclear: GitHub Pages (README, deploy.yml) vs `vercel.json`.
-- Exact contrast pairs are hand-computed; not tool-measured.
+Rules:
+- Keep English and Arabic copy in step in content.ts.
+- Contact is the existing email, opened only by an explicit click. No forms or booking services without Ray's approval.
+- Do not invent metrics, testimonials, dates, profile URLs or permission to publish employer imagery.
+- Freelance clients are a working assumption, not a confirmed fact.
+- Concept previews are drawn illustrations unless a real browser capture exists.
+
+Known debt:
+- Concept boards and the 3D desk have not been checked in a real browser (T-225).
+- src/components/DeskPage.astro is untracked; its origin and status are unverified.
+- src/pages/concepts/ linkage to the live site is unverified.
